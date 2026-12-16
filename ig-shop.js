@@ -495,9 +495,16 @@
   }
 
   /* ═════════════════════════════ 시작 ═════════════════════════════ */
+  /* 실제 결제를 연결한 뒤에는 게임의 '무료 체험 충전' 버튼을 숨긴다 (무한 무료 코인 방지) */
+  function applyPaymentMode() {
+    var trial = $('#btnShopTrial');
+    if (trial && PAY.demo === false) trial.style.display = 'none';
+  }
+
   function boot() {
     load();
     bind();
+    applyPaymentMode();
     noticeText();
     renderShopHints();
     buildAds();
