@@ -1,0 +1,36 @@
+{
+  "name": "아이돌 갤러리 — 스플래시 땅따먹기",
+  "short_name": "아이돌 갤러리",
+  "description": "갈스패닉 S식 땅따먹기에 K-pop 연습생 수집을 얹은 모바일 웹게임. 실루엣을 밝혀 80%를 넘기면 즉시 클리어, 100%엔 특별 사진첩이 열린다.",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#05030c",
+  "theme_color": "#05030c",
+  "categories": [
+    "games",
+    "entertainment"
+  ],
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
