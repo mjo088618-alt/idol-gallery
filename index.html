@@ -6,15 +6,15 @@
 <meta name="theme-color" content="#05030c">
 <title>아이돌 갤러리 — 스플래시 땅따먹기</title>
 <meta name="description" content="갈스패닉 S식 땅따먹기에 K-pop 연습생 수집을 얹은 모바일 웹게임. 실루엣을 밝혀 80%를 넘기면 즉시 클리어, 100%엔 특별 사진첩이 열린다.">
-<link rel="canonical" href="https://mjo088618-alt.github.io/idol-gallery/">
+<link rel="canonical" href="https://idol-gallery.example.com/">
 
 <!-- 공유 카드 (카카오톡·X·디스코드 등) -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="아이돌 갤러리">
 <meta property="og:title" content="아이돌 갤러리 — 스플래시 땅따먹기">
 <meta property="og:description" content="갈스패닉 S식 땅따먹기에 K-pop 연습생 수집을 얹은 모바일 웹게임. 실루엣을 밝혀 80%를 넘기면 즉시 클리어, 100%엔 특별 사진첩이 열린다.">
-<meta property="og:url" content="https://mjo088618-alt.github.io/idol-gallery/">
-<meta property="og:image" content="https://mjo088618-alt.github.io/idol-gallery/og-image.jpg">
+<meta property="og:url" content="https://idol-gallery.example.com/">
+<meta property="og:image" content="https://idol-gallery.example.com/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="아이돌 갤러리 — 스플래시 땅따먹기">
@@ -23,7 +23,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="아이돌 갤러리 — 스플래시 땅따먹기">
 <meta name="twitter:description" content="갈스패닉 S식 땅따먹기에 K-pop 연습생 수집을 얹은 모바일 웹게임. 실루엣을 밝혀 80%를 넘기면 즉시 클리어, 100%엔 특별 사진첩이 열린다.">
-<meta name="twitter:image" content="https://mjo088618-alt.github.io/idol-gallery/og-image.jpg">
+<meta name="twitter:image" content="https://idol-gallery.example.com/og-image.jpg">
 
 <!-- 앱처럼 설치 · 전체화면 -->
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -669,6 +669,11 @@ body.playing #ambient{display:none}
 #mdView .vw-cv{position:absolute;inset:0;width:100%;height:100%;display:none;will-change:transform}
 #mdView .vw-stage.mo .vw-img{display:none}
 #mdView .vw-stage.mo .vw-cv{display:block}
+#mdView .vw-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:none;
+  will-change:transform;background:#05030c}
+#mdView .vw-stage.vd .vw-img{display:none}
+#mdView .vw-stage.vd .vw-cv{display:none}
+#mdView .vw-stage.vd .vw-vid{display:block}
 #mdView .vw-prog{position:absolute;left:16px;right:16px;bottom:calc(var(--sb) + 64px);height:3px;border-radius:3px;
   background:rgba(255,255,255,.16);overflow:hidden;opacity:0;transition:opacity .2s}
 #mdView .vw-prog.on{opacity:1}
@@ -870,6 +875,11 @@ body.playing #ambient{display:none}
   filter:saturate(1.05) contrast(1.03)}
 #mdShow .sh-cv{position:absolute;inset:0;width:100%;height:100%;display:block;
   filter:saturate(1.06) contrast(1.03)}
+#mdShow .sh-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:none;
+  filter:saturate(1.06) contrast(1.03)}
+#mdShow .sh-zoom.vd .sh-vid{display:block}
+#mdShow .sh-zoom.vd .sh-cv{display:none}
+#mdShow .sh-zoom.vd img{display:none}
 #mdShow .sh-z{margin-left:auto;width:36px;height:36px;border-radius:50%;flex:none;
   border:1px solid rgba(255,255,255,.24);background:rgba(10,4,24,.5);color:#fff;font-size:14px;
   display:grid;place-items:center;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
@@ -1419,7 +1429,7 @@ body.playing #ambient{display:none}
       <div class="vw-tt"><b id="vwName"></b><i id="vwKind"></i></div>
       <div class="vw-cnt" id="vwCnt"></div>
     </div>
-    <div class="vw-stage" id="vwStage"><canvas class="vw-cv" id="vwCv"></canvas><img class="vw-img" id="vwImg" alt=""></div>
+    <div class="vw-stage" id="vwStage"><video class="vw-vid" id="vwVid" playsinline webkit-playsinline muted loop preload="auto" disablepictureinpicture></video><canvas class="vw-cv" id="vwCv"></canvas><img class="vw-img" id="vwImg" alt=""></div>
     <div class="vw-prog" id="vwProg"><i id="vwProgFill"></i></div>
     <div class="vw-hint" id="vwHint"></div>
     <button class="vw-nav l" id="btnVwPrev" aria-label="prev">‹</button>
@@ -1449,7 +1459,7 @@ body.playing #ambient{display:none}
   <div id="mdShow">
     <div class="sh-bg"><img id="shBg" alt=""></div>
     <div class="sh-stage" id="shStage">
-      <div class="sh-zoom" id="shZoom"><canvas class="sh-cv" id="shCv"></canvas><img id="shImg" alt=""></div>
+      <div class="sh-zoom" id="shZoom"><video class="sh-vid" id="shVid" playsinline webkit-playsinline muted loop preload="auto" disablepictureinpicture></video><canvas class="sh-cv" id="shCv"></canvas><img id="shImg" alt=""></div>
       <div class="sh-veil"></div>
       <div class="sh-bokeh" id="shFx"></div>
       <div class="sh-sheen"></div>
@@ -1741,6 +1751,7 @@ var CHARS=[
 var STAGE_DEF=[
 /* ── 01 · 서린 ── */
 {c:0,no:1,sub:'DAYBREAK',subEn:'DAYBREAK',img:'g9_s1.webp',robe:'g9_r1.webp',sil:'g9_sil1.webp',
+ vid:'gp_vid_c1.mp4',
  cr:[0.07,0.315,0.86,0.651],fy:0.5,
  boss:{type:'serpent',sp:92,r:64,name:'보석 뱀',nameEn:'JEWEL SERPENT',ways:3},
  atk:['fan','break','inflate','fan'],speed:262,time:258,sats:2,sparks:2,itemGap:[4.8,7.0],pulse:{wreck:0.05,idle:[2.2,2.9]},
@@ -1784,6 +1795,7 @@ var STAGE_DEF=[
 
 /* ── 04 · 서연 ── */
 {c:1,no:1,sub:'SHEER WHITE',subEn:'SHEER WHITE',img:'g9_s4.webp',robe:'g9_r4.webp',sil:'g9_sil4.webp',
+ vid:'gp_vid_c2.mp4',
  cr:[0.11,0.021,0.818,0.62],fy:0.5,
  boss:{type:'core',sp:95,r:68,name:'진주 코어',nameEn:'PEARL CORE',ways:3},
  atk:['fan','inflate','laser','fan'],speed:264,time:256,sats:2,sparks:2,itemGap:[4.9,7.1],pulse:{wreck:0.05,idle:[2.2,3.0]},
@@ -1827,6 +1839,7 @@ var STAGE_DEF=[
 
 /* ── 07 · 서린아 ── */
 {c:2,no:1,sub:'HIBISCUS',subEn:'HIBISCUS',img:'g9_s7.webp',robe:'g9_r7.webp',sil:'g9_sil7.webp',
+ vid:'gp_vid_c3.mp4',
  cr:[0.119,0.0,0.76,0.76],fy:0.5,
  boss:{type:'serpent',sp:97,r:66,name:'라벤더 뱀',nameEn:'LAVENDER SERPENT',ways:3},
  atk:['fan','break','inflate','laser'],speed:268,time:252,sats:2,sparks:2,itemGap:[4.7,6.9],pulse:{wreck:0.06,idle:[2.0,2.8]},
@@ -2130,7 +2143,7 @@ var STAGES=[];
     STAGES.push({
       id:i+1,char:d.c,no:d.no,name:ch.name,nameEn:ch.nameEn,
       sub:d.sub,subEn:d.subEn||d.sub,
-      tier1:d.img,img:d.img,gown:d.robe,pose2:d.img,perfect:d.img,
+      tier1:d.img,img:d.img,gown:d.robe,pose2:d.img,perfect:d.img,vid:((window.__GPVID||{})[d.vid])||d.vid||'',
       aud:'g9_v'+(d.c*3+((d.no-1)%3)+1)+'.mp3',
       sil:d.sil,cr:d.cr,cr2:[0,0,1,1],fy:(d.fy==null?0.5:d.fy),
       port1:ch.port,port2:d.img,
@@ -7120,14 +7133,14 @@ function albumItems(){
     var st=STAGES[i],stt=stateOf(st.id);
     out.push({key:st.id+':gown',i:i,kind:'gown',open:stt>=1,src:st.gown||st.tier1||st.img,st:st});
     out.push({key:st.id+':bikini',i:i,kind:'bikini',open:stt>=2,src:st.pose2||st.img,st:st});
-    out.push({key:st.id+':motion',i:i,kind:'motion',open:stt>=2,src:st.perfect,aud:st.aud,st:st});
+    out.push({key:st.id+':motion',i:i,kind:'motion',open:stt>=2,src:st.perfect,aud:st.aud,vid:st.vid||'',st:st});
   }
   return out;
 }
 function itemLabel(it){
   if(it.kind==='gown')return L('1컷 · 로브','CUT 1 · ROBE');
   if(it.kind==='bikini')return L('2컷 · 비키니','CUT 2 · BIKINI');
-  return L('감상 모션','MOTION');
+  return it.vid?L('감상 모션 · 런웨이 영상','MOTION · RUNWAY VIDEO'):L('감상 모션','MOTION');
 }
 function itemNeed(it){
   return it.kind==='gown'?L('80% 클리어','80% CLEAR'):L('100% 클리어','100% CLEAR');
@@ -7159,7 +7172,7 @@ function renderRoster(){
       /* 감상 모션은 사진을 복제하지 않고 전용 릴 카드로 (잠금 상태에선 잠금 문구만) */
       if(it.open){
         inner='<div class="rl-wrap"><div class="rl-ic">▶</div>'+
-          '<div class="rl-tx">MOTION</div>'+
+          '<div class="rl-tx">'+(it.vid?'RUNWAY VIDEO':'MOTION')+'</div>'+
           '<div class="rl-bar"><i style="animation-delay:0s"></i><i style="animation-delay:.15s"></i>'+
           '<i style="animation-delay:.3s"></i><i style="animation-delay:.45s"></i><i style="animation-delay:.6s"></i></div></div>';
       }
@@ -7222,7 +7235,7 @@ function renderRoster(){
   $('#galNote').innerHTML = cnt.got
     ? L('<b>'+esc(who())+'의 사진첩 '+cnt.got+'장 / '+cnt.tot+'장</b>','<b>'+esc(who())+'\'s album: '+cnt.got+' / '+cnt.tot+'</b>')+
       (cnt.nw?' · <b style="color:var(--gold)">NEW '+cnt.nw+'</b>':'')+'<br>'+
-      L('80% 클리어 = 1컷(시스루 로브) · 100% 클리어 = 2컷(비키니) + 감상 모션','80% clear = cut 1 (sheer robe) · 100% clear = cut 2 (bikini) + motion')
+      L('80% 클리어 = 1컷(시스루 로브) 전용 · 100% 클리어 = 2컷(비키니) + 감상 모션(런웨이 영상)','80% clear = cut 1 (sheer robe) only · 100% clear = cut 2 (bikini) + motion video')
     : L('아직 사진이 없어요. 스테이지를 80% 넘게 깨면 1컷(시스루 로브)부터 사진첩에 들어옵니다.','No photos yet. Clear a stage past 80% to collect her first cut.');
 }
 
@@ -7453,9 +7466,10 @@ var shMo=null,vwMo=null;
 var vwList=[],vwIdx=0,vwScale=1,vwTx=0,vwTy=0,vwDown=false,vwMoved=false,vwSX=0,vwSY=0,vwLX=0,vwLY=0,vwST=0,vwLastTap=0,vwTimer=null;
 function vwApply(){
   var t='translate('+vwTx+'px,'+vwTy+'px) scale('+vwScale+')';
-  var img=$('#vwImg'),cv=$('#vwCv');
+  var img=$('#vwImg'),cv=$('#vwCv'),vid=$('#vwVid');
   if(img)img.style.transform=t;
   if(cv)cv.style.transform=t;
+  if(vid)vid.style.transform=t;
   var zb=$('#btnVwZoom');if(zb)zb.classList.toggle('on',vwScale>1.02);
 }
 function vwReset(){
@@ -7468,11 +7482,18 @@ function vwShow(idx,dir){
   var it=vwList[vwIdx],st=it.st;
   clearNew(it);renderRoster();
   vwReset();
-  var img=$('#vwImg'),cv=$('#vwCv'),stg=$('#vwStage');
+  var img=$('#vwImg'),cv=$('#vwCv'),stg=$('#vwStage'),vid=$('#vwVid');
   var isMo=(it.kind==='motion');
-  if(stg)stg.classList.toggle('mo',!!(isMo&&cv));
+  var useVid=!!(isMo&&it.vid&&vid);
+  if(stg){stg.classList.toggle('mo',!!(isMo&&cv&&!useVid));stg.classList.toggle('vd',useVid);}
+  if(vid){
+    if(useVid){
+      if(vid.getAttribute('data-src')!==it.vid){vid.setAttribute('data-src',it.vid);vid.src=it.vid;}
+      vid.muted=true;
+    }else{vwStopVid();}
+  }
   img.src=it.src;                       /* 캔버스가 없을 때의 폴백 이미지 */
-  if(!isMo&&vwMo)vwMo.stop();
+  if((!isMo||useVid)&&vwMo)vwMo.stop();
   $('#vwName').textContent=isKR()?st.name:st.nameEn;
   $('#vwKind').textContent='STAGE '+pad2(st.no)+' · '+itemLabel(it).toUpperCase();
   $('#vwCnt').textContent=(vwIdx+1)+' / '+vwList.length;
@@ -7482,7 +7503,9 @@ function vwShow(idx,dir){
   if(it.kind==='motion'&&it.aud){
     pb.style.display='';
     aud.src=it.aud;
-    $('#vwHint').textContent=L('좌우로 넘기기 · 두 번 탭/핀치로 확대','Swipe to browse · double-tap or pinch to zoom');
+    $('#vwHint').textContent=useVid
+      ?L('런웨이 영상 6초 루프 · 좌우로 넘기기 · 두 번 탭/핀치로 확대','6s runway loop · swipe to browse · double-tap or pinch to zoom')
+      :L('좌우로 넘기기 · 두 번 탭/핀치로 확대','Swipe to browse · double-tap or pinch to zoom');
     /* 탭해서 열었으니 바로 재생 */
     vwPlayMotion();
   }else{
@@ -7496,12 +7519,35 @@ function vwShow(idx,dir){
   $('#btnVwNext').disabled=vwList.length<2;
   setTimeout(function(){var h=$('#vwHint');if(h)h.style.opacity=0;},2600);
 }
+function vwStopVid(){
+  var vid=$('#vwVid');if(!vid)return;
+  try{vid.pause();}catch(e){}
+  try{vid.currentTime=0;}catch(e){}
+  var stg=$('#vwStage');if(stg)stg.classList.remove('vd');
+  var img=$('#vwImg');if(img)img.style.display='';
+}
 function vwPlayMotion(){
   var it=vwList[vwIdx];if(!it)return;
   var aud=$('#vwAud'),fill=$('#vwProgFill'),prog=$('#vwProg');
-  var img=$('#vwImg'),cv=$('#vwCv'),stg=$('#vwStage');
+  var img=$('#vwImg'),cv=$('#vwCv'),stg=$('#vwStage'),vid=$('#vwVid');
   var ok=false;
-  if(cv){
+  var useVid=!!(it.kind==='motion'&&it.vid&&vid);
+  if(useVid){
+    /* 진짜 런웨이 턴 영상 — 6초 루프 재생, 소리는 보이스(aud)로 */
+    if(stg){stg.classList.add('vd');stg.classList.remove('mo');}
+    img.style.display='none';
+    if(vwMo)vwMo.stop();
+    try{
+      if(vid.getAttribute('data-src')!==it.vid){vid.setAttribute('data-src',it.vid);vid.src=it.vid;}
+      vid.muted=true;
+      try{vid.currentTime=0;}catch(e){}
+      var pv=vid.play();
+      if(pv&&pv.catch)pv.catch(function(){});
+      ok=true;
+    }catch(e){ok=false;}
+    if(!ok&&stg)stg.classList.remove('vd');
+  }
+  if(!useVid&&cv){
     try{
       if(!vwMo)vwMo=MoEngine(cv);
       ok=true;
@@ -7509,9 +7555,9 @@ function vwPlayMotion(){
     }catch(e){ok=false;}
   }
   if(!ok&&stg)stg.classList.remove('mo');
-  if(!ok){
+  if(!ok&&!useVid){
     /* 캔버스가 없으면 움직이는 WebP를 처음부터 되감는다 */
-    img.src='';
+    img.style.display='';img.src='';
     setTimeout(function(){img.src=it.src;},16);
   }
   prog.classList.add('on');fill.style.width='0%';
@@ -7531,6 +7577,7 @@ function openViewer(key){
 function closeViewer(){
   $('#mdView').classList.remove('on');
   stopAud($('#vwAud'));
+  vwStopVid();
   if(vwMo)vwMo.stop();
   var stg=$('#vwStage');if(stg)stg.classList.remove('mo');
   var p=$('#vwProg');if(p)p.classList.remove('on');
@@ -7634,7 +7681,9 @@ function openShowcase(idx,perfect,cp,stars,prev){
   if(!perfect){
     line+='<br><span style="color:#ffb3c6">'+L('100%는 보스를 구석에 가두고 남은 안개 12% 이하로 한 번에!','For 100%: corner the boss and finish under 12% fog in one cut!')+'</span>';
   }else if(prev<2){
-    line+='<br><span style="color:#8dffb8">'+L('🎞 사진첩에 <b>가운</b> + <b>비키니</b> + <b>감상 모션</b>이 들어왔어요','🎞 <b>Robe</b> + <b>bikini</b> + <b>motion</b> added to your album')+'</span>';
+    line+='<br><span style="color:#8dffb8">'+(st.vid
+      ?L('🎞 사진첩에 <b>가운</b> + <b>비키니</b> + <b>런웨이 영상</b>이 들어왔어요','🎞 <b>Robe</b> + <b>bikini</b> + <b>runway video</b> added to your album')
+      :L('🎞 사진첩에 <b>가운</b> + <b>비키니</b> + <b>감상 모션</b>이 들어왔어요','🎞 <b>Robe</b> + <b>bikini</b> + <b>motion</b> added to your album'))+'</span>';
   }
   $('#shLine').innerHTML=line;
   var sc=$('#shCoin');
@@ -7690,16 +7739,47 @@ function shZoomToggle(){
   else{shZoom.s=2.2;shZoom.x=0;shZoom.y=0;shZoomApply();}
   Snd.ui();
 }
+function shStopVid(){
+  var vid=$('#shVid');if(!vid)return;
+  try{vid.pause();}catch(e){}
+  try{vid.currentTime=0;}catch(e){}
+}
+/* 쇼케이스 영상 로드 실패 시 켄번즈 폴백 */
+(function(){
+  var vid=$('#shVid');if(!vid)return;
+  vid.addEventListener('error',function(){
+    var zoom=$('#shZoom'),st=STAGES[showIdx];
+    if(!zoom||!zoom.classList.contains('vd')||!st||showIdx<0)return;
+    var img=$('#shImg');
+    zoom.className='sh-zoom '+(st.kb||'kb1');
+    if(img){img.style.display='';void zoom.offsetWidth;}
+  });
+})();
 function showStartMedia(){
   var st=STAGES[showIdx];if(!st)return;
   var src=showPerfect?st.pose2:st.gown;
-  var img=$('#shImg'),bg=$('#shBg'),zoom=$('#shZoom'),cv=$('#shCv');
+  var img=$('#shImg'),bg=$('#shBg'),zoom=$('#shZoom'),cv=$('#shCv'),vid=$('#shVid');
   img.src=src;bg.src=src;
   zoom.className='sh-zoom';
   shZoomReset();
-  /* 캔버스 다중 레이어 모션 — 스테이지별 프리셋 */
-  var ok=false;
-  if(cv){
+  /* 100% + 런웨이 영상이 있는 스테이지 → 진짜 <video> 한 바퀴 턴 재생 */
+  var useVid=!!(showPerfect&&st.vid&&vid);
+  if(useVid){
+    if(shMo)shMo.stop();
+    img.style.display='none';
+    zoom.className='sh-zoom vd';
+    try{
+      if(vid.getAttribute('data-src')!==st.vid){vid.setAttribute('data-src',st.vid);vid.src=st.vid;}
+      vid.muted=true;
+      try{vid.currentTime=0;}catch(e){}
+      var pvv=vid.play();
+      if(pvv&&pvv.catch)pvv.catch(function(){});
+    }catch(e){useVid=false;zoom.className='sh-zoom';img.style.display='';}
+  }
+  if(!useVid&&vid)shStopVid();
+  /* 캔버스 다중 레이어 모션 — 스테이지별 프리셋 (영상이 없으면 폴백) */
+  var ok=useVid;
+  if(!useVid&&cv){
     try{
       if(!shMo)shMo=MoEngine(cv);
       ok=true;
@@ -7745,6 +7825,7 @@ function closeShowcase(){
   var _sc=$('#shCoin');if(_sc)_sc.classList.remove('on');
   stopAud($('#shAud'));
   if(shMo)shMo.stop();
+  shStopVid();
   var z=$('#shZoom');if(z){z.className='sh-zoom';z.style.transform='';}
   shZoomReset();
   if(showIdx>=0){
@@ -7804,7 +7885,7 @@ function renderHelp(){
       '<li>지도는 화면보다 넓고, <b>카메라가 캐릭터를 따라 스크롤</b>돼요. 오른쪽 위 <b>미니맵</b>으로 내 위치·보스·먹은 땅을 확인하세요.</li>'+
       '<li><b>바깥 테두리</b>와 이미 밝혀진 땅은 <b>안전 구역</b>. 안개로 들어가면 <b>선</b>이 그려지고, 다시 안전한 땅에 닿으면 안쪽이 <b>땅</b>이 돼요.</li>'+
       '<li><b>내 땅 위에 서 있는 동안은 보스 공격이 경계선에서 막혀요.</b> 안개·선 위에서만 위험하니까, 한 번에 넓게 먹고 빨리 돌아오세요.</li>'+
-      '<li><b>80%</b>를 넘기면 즉시 클리어 — <b>1컷(가운) 사진</b>이 사진첩에 들어와요. <b>100%</b>면 <b>2컷(비키니) + 감상 모션</b>까지 수집!</li>'+
+      '<li><b>80%</b>를 넘기면 즉시 클리어 — <b>1컷(가운) 사진</b> 전용으로 사진첩에 들어와요. <b>100%</b>면 <b>2컷(비키니) + 감상 모션(런웨이 영상)</b>까지 수집!</li>'+
       '<li><b>🎯 100% 구석 몰아넣기</b> — 보스를 좁은 구석으로 유도한 뒤(보스는 미점령 구석·외곽으로 스스로 순찰해요), 80%를 넘기기 전에 보스 주변을 한 바퀴 크게 둘러싸세요. 바깥 땅이 한 번에 다 먹히고, 남은 안개가 <b>12% 이하</b>면 그 방이 통째로 정화되며 <b>TRAP! 100% PERFECT</b>가 터져요. 78% 이상 먹은 뒤 보스가 갇힌 검은 방이 <b>22% 이하</b>로 작아져도 즉시 발동! (남은 안개 %는 상단 게이지 아래에 표시)</li>'+
       '<li>DRAW를 누른 채 <b>2.6초</b> 제자리에 있거나 선이 너무 길어지면 시작점에서 <b>퓨즈</b>가 타들어와요. DRAW를 떼면 퓨즈도 멈춰요. 상단 <b>TIME</b>이 0이 되면 목숨 -1.</li>'+
       '<li>목숨은 <b>5개</b>. 피격 직후 <b>3.8초 무적</b>이라 연속으로 죽지 않아요.</li>'+
@@ -7837,7 +7918,7 @@ function renderHelp(){
       '<li>The map is wider than the screen: the <b>camera scrolls</b> with your cutter. The <b>minimap</b> (top right) shows you, the boss and your land.</li>'+
       '<li>The <b>outer border</b> and revealed ground are your <b>safe zone</b>. Enter the fog and you draw a <b>line</b>; touch safe ground again and the inside becomes <b>your land</b>.</li>'+
       '<li><b>While you stand on your own land, boss attacks are stopped at the boundary.</b> Only the fog and your line are dangerous — cut wide, then come home fast.</li>'+
-      '<li>Pass <b>80%</b> for an instant clear — her <b>pose 1 (gown) photo</b> joins your album. <b>100%</b> adds <b>pose 2 (bikini) + the 15s motion</b>.</li>'+
+      '<li>Pass <b>80%</b> for an instant clear — unlock <b>cut 1 (robe) photo</b> only. <b>100%</b> adds <b>cut 2 (bikini) + the runway motion video</b>.</li>'+
       '<li>Hold DRAW still for <b>2.6s</b>, or draw too long a line, and a <b>fuse</b> burns from your start point; releasing DRAW pauses it. <b>TIME</b> zero costs a life. You have <b>5 lives</b> and <b>3.8s</b> of invincibility after a hit.</li>'+
       '<li>Cut <b>5%+</b> in one loop and the cutter fires a <b>counter shot</b>: hit the boss to cancel its attack, five hits make it <b>enrage</b> (area destruction).</li>'+
       '</ol>'+
@@ -8058,6 +8139,21 @@ $('#btnVwPrev').addEventListener('click',function(){vwStep(-1);});
 $('#btnVwNext').addEventListener('click',function(){vwStep(1);});
 $('#btnVwZoom').addEventListener('click',function(){vwZoomToggle();});
 $('#btnVwPlay').addEventListener('click',function(){Snd.ui();vwPlayMotion();});
+/* 런웨이 영상 진행 바 — <video> currentTime 기준 */
+$('#vwVid').addEventListener('timeupdate',function(){
+  var v=$('#vwVid'),f=$('#vwProgFill'),stg=$('#vwStage');
+  if(!f||!v.duration||!stg||!stg.classList.contains('vd'))return;
+  f.style.width=Math.min(100,(v.currentTime/v.duration)*100).toFixed(1)+'%';
+});
+/* 영상 로드 실패 시 캔버스 모션으로 폴백 */
+$('#vwVid').addEventListener('error',function(){
+  var stg=$('#vwStage'),it=vwList[vwIdx];
+  if(!stg||!stg.classList.contains('vd')||!it)return;
+  stg.classList.remove('vd');stg.classList.add('mo');
+  var img=$('#vwImg'),cv=$('#vwCv');
+  if(img)img.style.display='';
+  try{ if(cv){ if(!vwMo)vwMo=MoEngine(cv); vwMo.play(it.src,(it.st&&it.st.mx)||1,function(){}); } }catch(e){}
+});
 $('#vwAud').addEventListener('timeupdate',function(){
   var a=$('#vwAud'),f=$('#vwProgFill');
   if(!f||!a.duration)return;

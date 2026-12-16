@@ -3,7 +3,7 @@
 피클 미니앱 「아이돌 갤러리」를 **바로 웹에 올릴 수 있는 독립 웹 버전**으로 묶은 폴더입니다.
 이 폴더만 통째로 올리면 됩니다. (정적 사이트 · 서버·DB·빌드 도구 불필요 · 고정비 0원)
 
-- 배포 주소(OG/공유 카드에 쓰는 값): `https://mjo088618-alt.github.io/idol-gallery`
+- 배포 주소(OG/공유 카드에 쓰는 값): `https://idol-gallery.example.com`
 - 게임 원본: 피클 미니앱 `mini-apps/gals-panic/`
 - 다시 빌드: `python3 web-deploy/build.py` (게임을 고친 뒤 실행)
 - 자동 검증: `python3 web-deploy/test-web.py` (스크린샷은 `web-deploy/preview/`)
