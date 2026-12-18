@@ -1286,7 +1286,7 @@ body.playing #ambient{display:none}
 
   <!-- ══ 타이틀 — 아이돌 포토 쇼케이스 ══ -->
   <section class="screen on" id="scrTitle">
-    <div class="t-bg" id="tStage"><i></i><i></i><i></i></div>
+    <div class="t-bg" id="tStage"><i></i><i></i><i></i><i></i></div>
     <div class="t-veil"></div>
     <div class="t-fall" id="tFall"></div>
     <button class="coinchip t-coin" id="coinTitle" type="button" aria-label="coin shop"><span class="gem">💎</span><b id="coinTitleN">500</b><span class="plus">＋</span></button>
@@ -1316,7 +1316,7 @@ body.playing #ambient{display:none}
     </div>
   </section>
 
-  <!-- ══ 오디션 쇼케이스 — 3인 무한 순환 캐러셀 + 스테이지 3장 ══ -->
+  <!-- ══ 오디션 쇼케이스 — 4인 무한 순환 캐러셀 + 스테이지 9장 ══ -->
   <section class="screen" id="scrSelect">
     <div class="topbar">
       <button class="iconbtn" id="btnSelBack" aria-label="back">◀</button>
@@ -1744,7 +1744,15 @@ var CHARS=[
   skill:'허스키한 저음 · 노을 앞 즉흥 스캣',skillEn:'Husky low register · sunset improv scat',like:'모히토, 노을 지는 30분, 소라껍질',likeEn:'Mojito, the last 30 minutes of sunset, seashells',
   st:[100,79,96,55],stRaw:['18,700','14,850','17,900','10,250'],statNames:{kr:['보컬','댄스','팬서비스','매력'],en:['VOCAL','DANCE','FAN SERVICE','CHARM']},
   story:'아주르 코브 해변 라운지에서 5년째 노을 무대를 열었어요. 파도 소리 위로 목소리를 얹으면 관광객들이 먼저 영상을 찍었죠. 그중 한 편이 300만 뷰를 넘기며 오디션 제안이 왔습니다. 6월의 저녁 한 번을 20년처럼 기억하게 만드는 가수, 그게 제 목표예요.',
-  storyEn:'She has opened the sunset set at the Azure Cove beach lounge for five years. Whenever her voice rose over the surf, guests filmed it first — one of those clips passed three million views and brought an audition offer. Her goal is a singer who makes one June evening feel like twenty years.'}}
+  storyEn:'She has opened the sunset set at the Azure Cove beach lounge for five years. Whenever her voice rose over the surf, guests filmed it first — one of those clips passed three million views and brought an audition offer. Her goal is a singer who makes one June evening feel like twenty years.'}},
+
+/* ── 글로벌 4번 연습생 · 미국 말리부 출신 ── */
+{c:3,name:'스텔라',nameEn:'STELLA',port:'g9_p4.webp',th:{a:'#ffd166',b:'#2fe0b0'},
+ prof:{from:'미국 캘리포니아 말리부',fromEn:'Malibu, California, USA',job:'전 비치발리볼 선수 · 스포츠웨어 모델',jobEn:'Former beach volleyball player · sportswear model',
+  skill:'비치발리볼 서브 · 스트릿 댄스',skillEn:'Beach volleyball serve · street dance',like:'코코넛 워터, 바닐라 아이스크림, 일몰 비치발리볼',likeEn:'Coconut water, vanilla ice cream, sunset beach volleyball',
+  st:[90,96,93,98],
+  story:'미국 말리부 해변에서 비치발리볼 선수로 뛰었어요. 무릎 부상으로 코트를 떠난 뒤 올린 K-pop 댄스 커버 영상이 하루 만에 백만 뷰를 넘기며 한국 스카우트 제안을 받았습니다. 한국어는 아직 서툴지만 매일 밤 거울 앞에서 발음 연습을 해요. 전 세계가 따라 부르는 무대에 서는 게 제 꿈이에요.',
+  storyEn:'She played beach volleyball on the sands of Malibu before a knee injury took her off the court. A K-pop dance cover she posted next passed one million views in a day and brought her a scout offer from Korea. Her Korean is still clumsy, so she practices pronunciation in front of the mirror every night. Her dream is a stage the whole world sings along to.'}}
 ];
 
 /* 스테이지별 연출 — 사진·모션·보스·공격 패턴이 9개 모두 다르다 */
@@ -2133,6 +2141,125 @@ var STAGE_DEF=[
  win:'<b>{n}!</b> 여름밤 불꽃, 마지막 컷이에요. 잊지 말아요 ♥',
  winEn:'<b>{n}!</b> Fireworks, the last cut of summer. Do not forget it ♥',
  regret:'80%… 불꽃이 아직 피어요. <b>100%</b>에서 마지막 불꽃을 보여드릴게요!',
+ regretEn:'80%… fireworks are still blooming. I will show you the last one at <b>100%</b>!'},
+
+/* ── 28~36 · 글로벌 4번 연습생 스텔라 (원화는 3×3 스프라이트 시트 → 시작 시 data URL로 해석) ── */
+{c:3,no:1,sub:'MALIBU DAWN',subEn:'MALIBU DAWN',img:'c4s1',robe:'c4r1',sil:'g9_sil28',
+ cr:[0.0,0.127,0.96,0.727],fy:0.5,mx:1,
+ boss:{type:'serpent',sp:95,r:64,name:'샌드 서펜트',nameEn:'SAND SERPENT',ways:3},
+ atk:['fan','break','inflate','fan'],speed:268,time:256,sats:2,sparks:2,itemGap:[4.8,7.0],pulse:{wreck:0.05,idle:[2.2,2.9]},
+ kb:'kb1',
+ intro:['<b>{n}!</b> 말리부의 새벽, 파도가 제일 잔잔한 시간이에요. <b>샌드 서펜트</b>가 모래벽을 뚫고 지나가니까 안전 구역 경계를 보세요!',
+        '80%면 시스루 로브 컷이, 100%면… 서핑보드 위의 진짜 저를 보여드릴게요 ♥'],
+ introEn:['<b>{n}!</b> Dawn in Malibu — when the waves are calmest. The <b>Sand Serpent</b> slides through the sand — watch the safe-zone edge!',
+        'At 80% my sheer robe cut opens. At 100%… the real me on the surfboard ♥'],
+ win:'<b>{n}!</b> 말리부의 첫 햇살이 전부 당신 거예요. 사진, 천천히 봐도 돼요 ♥',
+ winEn:'<b>{n}!</b> The first sunlight of Malibu is all yours. Take your time with the photo ♥',
+ regret:'아쉬워요! <b>80%</b>에서 끝났어요. <b>100%</b>까지 채우면 서핑보드 위의 제 모습을 보여드릴 텐데… 한 번만 더!',
+ regretEn:'So close! It ended at <b>80%</b>. Reach <b>100%</b> and I will show you myself on the surfboard… one more try!'},
+{c:3,no:2,sub:'VENICE SUN',subEn:'VENICE SUN',img:'c4s2',robe:'c4r2',sil:'g9_sil29',
+ cr:[0.007,0.053,0.96,0.727],fy:0.5,mx:4,
+ boss:{type:'core',sp:97,r:66,name:'보드워크 코어',nameEn:'BOARDWALK CORE',ways:3},
+ atk:['laser','fan','inflate','break'],speed:272,time:252,sats:2,sparks:2,itemGap:[4.7,6.9],pulse:{wreck:0.05,idle:[2.1,2.8]},
+ kb:'kb2',
+ intro:['<b>{n}!</b> 베니스 비치의 벽화 골목이 제 무대예요. <b>보드워크 코어</b>의 레이저 예고선을 조심하세요!',
+        '80%면 가운이 흩날리는 컷, 100%면… 스케이트보드 들고 웃는 제 모습이에요 ♥'],
+ introEn:['<b>{n}!</b> The mural alleys of Venice Beach are my stage. Mind the <b>Boardwalk Core</b> laser lines!',
+        'At 80% my robe flutters in the wind; at 100%… me laughing with my skateboard ♥'],
+ win:'<b>{n}!</b> 벽화보다 더 화려하죠? 이 사진, 오늘 처음 보여주는 거예요 ♥',
+ winEn:'<b>{n}!</b> More dazzling than the murals, right? This is the first time I have shown this shot ♥',
+ regret:'80%… 해가 아직 남았어요. <b>100%</b>에서 진짜를 보여드릴게요!',
+ regretEn:'80%… the sun is still up. I will show you the real thing at <b>100%</b>!'},
+{c:3,no:3,sub:'SANTA MONICA',subEn:'SANTA MONICA',img:'c4s3',robe:'c4r3',sil:'g9_sil30',
+ cr:[0.0,0.048,0.96,0.727],fy:0.5,mx:7,
+ boss:{type:'sun',sp:100,r:70,name:'선셋 휠',nameEn:'SUNSET WHEEL',ways:4},
+ atk:['missile','fan','inflate','laser'],speed:276,time:248,sats:2,sparks:2,itemGap:[4.6,6.8],pulse:{wreck:0.06,idle:[2.0,2.7]},
+ kb:'kb3',
+ intro:['<b>{n}!</b> 산타모니카 부두, 대관람차가 노을에 불이 켜져요. <b>선셋 휠</b>이 유도 미사일을 쏴요!',
+        '80%면 난간에 기댄 로브 컷, 100%면… 부두 끝의 터키블루 비키니 컷 ♥'],
+ introEn:['<b>{n}!</b> Santa Monica Pier — the Ferris wheel lights up at sunset. The <b>Sunset Wheel</b> fires homing missiles!',
+        'At 80% the robe by the railing; at 100%… the turquoise bikini at the end of the pier ♥'],
+ win:'<b>{n}!</b> 관람차보다 제가 더 빛나요? … 장난이에요, 아님 진짜? ♥',
+ winEn:'<b>{n}!</b> Do I shine brighter than the Ferris wheel? … Just kidding. Or am I? ♥',
+ regret:'80%! 아깝다… 한 바퀴만 더 돌면 <b>100%</b>인데!',
+ regretEn:'80%! So close… one more turn of the wheel and it is <b>100%</b>!'},
+{c:3,no:4,sub:'PALM SPRINGS',subEn:'PALM SPRINGS',img:'c4s4',robe:'c4r4',sil:'g9_sil31',
+ cr:[0.04,0.204,0.96,0.727],fy:0.5,mx:2,
+ boss:{type:'mecha',sp:104,r:70,name:'풀사이드 메카',nameEn:'POOLSIDE MECHA',ways:4},
+ atk:['missile','fan','inflate','laser'],speed:280,time:246,sats:3,sparks:2,itemGap:[4.5,6.6],pulse:{wreck:0.06,idle:[2.0,2.7]},
+ kb:'kb4',
+ intro:['<b>{n}!</b> 팜스프링스의 수영장, 물빛이 에메랄드예요. <b>풀사이드 메카</b>가 미사일을 띄워요!',
+        '80%면 선베드 위의 로브 컷, 100%면… 브론즈 골드 비키니 컷 ♥'],
+ introEn:['<b>{n}!</b> A Palm Springs pool glowing emerald. The <b>Poolside Mecha</b> launches missiles!',
+        'At 80% the robe on the sun lounger, at 100%… the bronze-gold bikini ♥'],
+ win:'<b>{n}!</b> 선베드 위에서 기다릴게요. 옆자리, 비워 둘까요? ♥',
+ winEn:'<b>{n}!</b> I will be waiting on the sun lounger. Shall I save you the seat beside me? ♥',
+ regret:'80%… 물이 아직 시원한데. <b>100%</b>까지 와 주면 같이 들어가요!',
+ regretEn:'80%… the water is still cool. Reach <b>100%</b> and we jump in together!'},
+{c:3,no:5,sub:'RODEO GLOW',subEn:'RODEO GLOW',img:'c4s5',robe:'c4r5',sil:'g9_sil32',
+ cr:[0.04,0.033,0.96,0.727],fy:0.5,mx:5,
+ boss:{type:'core',sp:106,r:72,name:'글램 오브',nameEn:'GLAM ORB',ways:4},
+ atk:['laser','missile','fan','inflate'],speed:282,time:242,sats:3,sparks:3,itemGap:[4.4,6.5],pulse:{wreck:0.06,idle:[1.9,2.6]},
+ kb:'kb5',
+ intro:['<b>{n}!</b> 비벌리힐스 루프탑, 골든 아워의 도시가 내려다보여요. <b>글램 오브</b>가 사방으로 레이저를 뿌려요!',
+        '80%면 인피니티 풀가의 로브 컷, 100%면… 블랙 비키니 컷 ♥'],
+ introEn:['<b>{n}!</b> A Beverly Hills rooftop, the city glowing golden below. The <b>Glam Orb</b> scatters lasers in every direction!',
+        'At 80% the robe by the infinity pool, at 100%… the black bikini ♥'],
+ win:'<b>{n}!</b> 도시 불빛 전부가 당신 거예요. 샴페인 한 잔, 할까요? ♥',
+ winEn:'<b>{n}!</b> All the city lights are yours. Shall we share a glass of champagne? ♥',
+ regret:'80%… 해가 아직 안 졌어요. <b>100%</b>에서 같이 건배해요!',
+ regretEn:'80%… the sun has not set yet. Let us toast at <b>100%</b>!'},
+{c:3,no:6,sub:'CATALINA',subEn:'CATALINA',img:'c4s6',robe:'c4r6',sil:'g9_sil33',
+ cr:[0.0,0.085,0.96,0.727],fy:0.5,mx:9,
+ boss:{type:'serpent',sp:109,r:68,name:'카탈리나 서펜트',nameEn:'CATALINA SERPENT',ways:4},
+ atk:['fan','break','laser','inflate'],speed:285,time:238,sats:3,sparks:3,itemGap:[4.4,6.4],pulse:{wreck:0.06,idle:[1.9,2.6]},
+ kb:'kb6',
+ intro:['<b>{n}!</b> 카탈리나섬의 크리스털 물속이에요. <b>카탈리나 서펜트</b>가 벽을 뚫고 미끄러져요 — 선을 길게 긋지 마세요!',
+        '80%면 물위의 로브 컷, 100%면… 밀짚모자 들고 웃는 저예요 ♥'],
+ introEn:['<b>{n}!</b> Crystal water in a Catalina Island cove. The <b>Catalina Serpent</b> pierces your land and slides through — do not draw too long a line!',
+        'At 80% the robe on the water, at 100%… me laughing with my straw hat ♥'],
+ win:'<b>{n}!</b> 발목까지 차오르는 바다, 전부 보여드렸어요 ♥',
+ winEn:'<b>{n}!</b> The sea up to my ankles — I showed you all of it ♥',
+ regret:'80%… 물결이 아직 반짝여요. <b>100%</b>에서 다 보여드릴게요!',
+ regretEn:'80%… the ripples still sparkle. At <b>100%</b> I will show you everything!'},
+{c:3,no:7,sub:'LUAU NIGHT',subEn:'LUAU NIGHT',img:'c4s7',robe:'c4r7',sil:'g9_sil34',
+ cr:[0.018,0.053,0.96,0.727],fy:0.5,mx:11,
+ boss:{type:'sun',sp:111,r:74,name:'루아우 선',nameEn:'LUAU SUN',ways:5},
+ atk:['missile','fan','laser','inflate'],speed:288,time:236,sats:3,sparks:3,itemGap:[4.3,6.3],pulse:{wreck:0.07,idle:[1.8,2.5]},
+ kb:'kb7',
+ intro:['<b>{n}!</b> 밤 해변 루아우, 티키 횃불이 춤을 춰요. <b>루아우 선</b>이 떠오르면 그 자리는 지워져요!',
+        '80%면 횃불 아래 로브 컷, 100%면… 열대 프린트 비키니 컷 ♥'],
+ introEn:['<b>{n}!</b> A beach luau at night, tiki torches dancing. When the <b>Luau Sun</b> rises, that ground is erased!',
+        'At 80% the robe in the torchlight, at 100%… the tropical print bikini ♥'],
+ win:'<b>{n}!</b> 열대 과일 한 모금, 이 밤 전부가 당신 거예요 ♥',
+ winEn:'<b>{n}!</b> A sip of tropical fruit — this whole night is yours ♥',
+ regret:'80%… 횃불이 아직 타오르고 있어요. <b>100%</b>에서 같이 건배해요!',
+ regretEn:'80%… the torches are still burning. Let us toast at <b>100%</b>!'},
+{c:3,no:8,sub:'STARLIGHT',subEn:'STARLIGHT',img:'c4s8',robe:'c4r8',sil:'g9_sil35',
+ cr:[0.0,0.106,0.96,0.727],fy:0.5,mx:3,
+ boss:{type:'mecha',sp:114,r:76,name:'스타라이트 메카',nameEn:'STARLIGHT MECHA',ways:5},
+ atk:['laser','missile','fan','inflate'],speed:290,time:234,sats:3,sparks:3,itemGap:[4.3,6.2],pulse:{wreck:0.07,idle:[1.8,2.5]},
+ kb:'kb8',
+ intro:['<b>{n}!</b> 별이 쏟아지는 말리부 밤, 모닥불이 타오르고 있어요. <b>스타라이트 메카</b>가 모든 패턴을 쏟아내요!',
+        '80%면 모닥불 옆 로브 컷, 100%면… 샴페인 골드 비키니 컷 ♥'],
+ introEn:['<b>{n}!</b> A Malibu night pouring stars, the bonfire crackling. The <b>Starlight Mecha</b> unleashes every pattern!',
+        'At 80% the robe by the bonfire, at 100%… the champagne-gold bikini ♥'],
+ win:'<b>{n}!</b> 별보다 반짝이는 밤이었어요. 잊지 말아요 ♥',
+ winEn:'<b>{n}!</b> A night brighter than the stars. Do not forget it ♥',
+ regret:'80%… 별이 아직 쏟아져요. <b>100%</b>에서 소원 빌어요!',
+ regretEn:'80%… the stars are still falling. Make a wish at <b>100%</b>!'},
+{c:3,no:9,sub:'LA FIREWORKS',subEn:'LA FIREWORKS',img:'c4s9',robe:'c4r9',sil:'g9_sil36',
+ cr:[0.015,0.067,0.96,0.727],fy:0.5,mx:10,
+ boss:{type:'mecha',sp:118,r:78,name:'파이어워크 퀸',nameEn:'FIREWORK QUEEN',ways:6},
+ atk:['laser','missile','fan','inflate'],speed:292,time:232,sats:3,sparks:3,itemGap:[4.2,6.1],pulse:{wreck:0.07,idle:[1.8,2.4]},
+ kb:'kb9',
+ intro:['<b>{n}!</b> LA 루프탑 인피니티 풀 위로 불꽃이 터져요! <b>파이어워크 퀸</b>이 모든 패턴을 쏟아내요!',
+        '80%면 불꽃 아래 로브 컷, 100%면… 반짝이는 골드 시퀸 마지막 컷을 드릴게요 ♥'],
+ introEn:['<b>{n}!</b> Fireworks burst over an LA rooftop infinity pool! The <b>Firework Queen</b> unleashes every pattern!',
+        'At 80% the robe under the fireworks; at 100%… the glittering gold-sequin final shot ♥'],
+ win:'<b>{n}!</b> LA의 밤이 전부 당신 거예요. 스텔라의 마지막 불꽃, 기억해 줘요 ♥',
+ winEn:'<b>{n}!</b> The whole LA night is yours. Remember Stella\'s last firework ♥',
+ regret:'80%… 불꽃이 아직 피어요. <b>100%</b>에서 마지막 불꽃을 보여드릴게요!',
  regretEn:'80%… fireworks are still blooming. I will show you the last one at <b>100%</b>!'}
 ];
 
@@ -2155,6 +2282,55 @@ var STAGES=[];
     });
   }
 })();
+/* ── 글로벌 4번 연습생(스텔라) 원화 — 파일 수 제한(80개) 때문에 9스테이지의 비키니 컷·로브 컷을
+   3×3 스프라이트 시트 2장(g10_s_sheet·g10_r_sheet)으로 묶어 두고, 시작할 때 잘라 data URL로 푼다. */
+var C4_PIX='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+var C4_SHEET_S='g10_s_sheet.webp', C4_SHEET_R='g10_r_sheet.webp', C4_COLS=3, C4_ROWS=3, C4_URL={}, C4_READY=false;
+(function(){ for(var i=0;i<STAGES.length;i++){ var st=STAGES[i]; if(st.char===3){ st.img=st.tier1=st.pose2=st.perfect=st.port2=C4_PIX; st.gown=C4_PIX; } } })();
+function c4SliceSheets(){
+  var jobs=[[C4_SHEET_S,'c4s'],[C4_SHEET_R,'c4r']], left=jobs.length;
+  function finish(){ if(--left>0)return; C4_READY=true; applyC4(); }
+  for(var j=0;j<jobs.length;j++){(function(job){
+    var im=new Image();
+    im.onload=function(){
+      try{
+        var tw=Math.round(im.width/C4_COLS), th=Math.round(im.height/C4_ROWS);
+        var cv=document.createElement('canvas'); cv.width=tw; cv.height=th;
+        var cx=cv.getContext('2d');
+        var webp=(cv.toDataURL('image/webp',0.8).indexOf('data:image/webp')===0);
+        for(var k=0;k<C4_COLS*C4_ROWS;k++){
+          cx.clearRect(0,0,tw,th);
+          cx.drawImage(im,(k%C4_COLS)*tw,Math.floor(k/C4_COLS)*th,tw,th,0,0,tw,th);
+          C4_URL[job[1]+(k+1)]=cv.toDataURL(webp?'image/webp':'image/jpeg', webp?0.8:0.9);
+        }
+      }catch(e){}
+      im.onload=null; im.src='';
+      finish();
+    };
+    im.onerror=function(){ im.onload=null; im.onerror=null; finish(); };
+    im.src=job[0];
+  })(jobs[j]);}
+}
+function applyC4(){
+  var opened=0;
+  for(var i=0;i<STAGES.length;i++){
+    var st=STAGES[i];
+    if(st.char!==3)continue;
+    var s=C4_URL['c4s'+st.no], r=C4_URL['c4r'+st.no];
+    if(!s)continue;
+    st.img=st.tier1=st.pose2=st.perfect=st.port2=s;
+    if(r)st.gown=r;
+    opened++;
+  }
+  if(!opened)return;
+  try{
+    applyLang();
+    if(current==='game'&&STAGES[stageIdx]&&STAGES[stageIdx].char===3){
+      loadArt(STAGES[stageIdx].img,function(im){artB=im;});
+      loadArt(STAGES[stageIdx].img,function(im){artA=im;if(tier===1)paintArt(im);});
+    }
+  }catch(e){}
+}
 function charStages(c){var out=[];for(var i=0;i<STAGES.length;i++)if(STAGES[i].char===c)out.push(i);return out;}
 function stageIndexOf(c,no){var l=charStages(c);return l[Math.max(0,Math.min(l.length-1,no-1))];}
 
@@ -2662,7 +2838,7 @@ var running=false, cleared=false, dead=false, paused=false, cutinOn=false;
 var stageIdx=0, stageImg=null, imgReady=false;
 var silImg=null, silActive=true;
 /* 실루엣은 파일 수 제한(80개) 때문에 1장의 스프라이트 시트(6×5)로 묶었다 */
-var SIL_SHEET='g9_sil_sheet.webp',SIL_COLS=6,SIL_ROWS=5,silSheetImg=null;
+var SIL_SHEET='g9_sil_sheet.webp',SIL_COLS=6,SIL_ROWS=6,silSheetImg=null;
 var tier=1, artA=null, artB=null, goalReached=false, clearKind='clear';
 var particles=[], popups=[], rings=[], beams=[];
 var shake=0, fogAlpha=1, clearT=0, endShown=false, upT=0, trapFlash=0;
@@ -6941,7 +7117,7 @@ function bossLabel(st){
   return (isKR()?st.boss.name:st.boss.nameEn)+' · '+st.boss.nameEn;
 }
 /* ══════════════════════════ 연습생 쇼케이스 — 3인 무한 캐러셀 ══════════════════════════ */
-var carIdx=0, stageSel=0, charSel=[0,0,0], carSwipe=null, carNoClick=0;
+var carIdx=0, stageSel=0, charSel=[0,0,0,0], carSwipe=null, carNoClick=0;
 var ATK_LABEL={
   fan:{kr:'부채꼴 탄막',en:'FAN BARRAGE'},
   laser:{kr:'레이저',en:'LASER'},
@@ -7015,9 +7191,10 @@ function layoutCarousel(){
   var n=CHARS.length,cards=wrap.children;
   for(var i=0;i<cards.length;i++){
     var el=cards[i];
-    var rel=((i-carIdx)%n+n)%n;      /* 0=가운데 · 1=오른쪽 · 2=왼쪽 (3명이라 양방향 무한 순환) */
-    var off=(rel===0)?0:(rel===1?1:-1);
-    el.style.transform='translate(-50%,-50%) translateX('+(off*62)+'%) scale('+(off?0.78:1)+') rotateY('+(off*-16)+'deg)';
+    var rel=((i-carIdx)%n+n)%n;      /* 0=가운데 · 1=오른쪽 · n-1=왼쪽 (나머지는 뒤쪽 대기 — 4명도 양방향 무한 순환) */
+    var off=(rel===0)?0:(rel===1?1:(rel===n-1?-1:2));
+    var sc2=(off===0)?1:(Math.abs(off)>1?0.62:0.78);
+    el.style.transform='translate(-50%,-50%) translateX('+(off*62)+'%) scale('+sc2+') rotateY('+(off*-16)+'deg)';
     el.style.zIndex=off?2:3;
     el.classList.toggle('on',off===0);
   }
@@ -8350,6 +8527,7 @@ function ambLoop(){
 })();
 
 /* ══════════════════════════ 시작 ══════════════════════════ */
+c4SliceSheets();
 applyLang();
 syncSndBtns();
 go('title');
@@ -8378,6 +8556,7 @@ updateCoinUI(false);
 window.IGGame={toast:toast, coins:coinCount, addCoins:addCoins, spendCoins:spendCoins, openShop:openShop};
 window.__gp={
   err:function(){return {n:__errN,log:__errLog.slice()};},
+  c4:function(){return {ready:C4_READY,urls:Object.keys(C4_URL).length,chars:CHARS.length,defs:STAGE_DEF.length,c4:STAGES.filter(function(s){return s.char===3;}).length,s1:(C4_URL['c4s1']||'').slice(0,22),g1:(STAGES[27]&&STAGES[27].gown||'').slice(0,22),sinfo:!!silImg,silw:silImg?silImg.width:0,silh:silImg?silImg.height:0};},
   startStage:startStage,
   coins:function(){return coinCount();},
   addCoins:function(n){return addCoins(n||0,'dev');},
