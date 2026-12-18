@@ -651,6 +651,95 @@ body.playing #ambient{display:none}
 .gal-sec-h .tt i{display:block;font-style:normal;font-family:var(--fn);font-size:9.5px;letter-spacing:.2em;color:var(--cyan);margin-top:2px}
 .gal-sec-h .nn{font-family:var(--fn);font-size:12px;letter-spacing:.08em;color:var(--gold)}
 
+/* ══════════ 사진첩 — 아이돌 허브 → 전용 사진첩 ══════════ */
+#scrGallery [hidden]{display:none!important}
+#galHubWrap{display:flex;flex-direction:column;gap:11px}
+.gal-hub{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding-bottom:6px}
+.hub-card{position:relative;display:flex;flex-direction:column;padding:0;text-align:left;border:1px solid var(--line);border-radius:20px;overflow:hidden;cursor:pointer;color:var(--ink);
+  background:linear-gradient(150deg,rgba(56,26,104,.94),rgba(14,7,30,.96));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.13),0 16px 34px -20px #000;transition:transform .06s}
+.hub-card:active{transform:scale(.98)}
+.hub-card .pt{position:relative;display:block;width:100%;aspect-ratio:3/4;overflow:hidden;background:linear-gradient(160deg,#2a1450,#0f0722)}
+.hub-card .pt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 16%;display:block}
+.hub-card .pt::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,2,16,0) 44%,rgba(8,3,20,.94) 100%)}
+.hub-card .no{position:absolute;left:10px;top:9px;z-index:2;font-family:var(--fn);font-size:10px;letter-spacing:.22em;color:var(--cyan);text-shadow:0 1px 6px #000}
+.hub-card .nw{position:absolute;right:8px;top:8px;z-index:3;font-family:var(--ft);font-size:10px;letter-spacing:.06em;padding:3px 7px;border-radius:6px;transform:rotate(5deg);color:#3a0020;background:linear-gradient(180deg,#ffe9a8,#ffc94d);box-shadow:0 0 12px rgba(255,190,70,.8)}
+.hub-card .nm{position:absolute;left:11px;right:11px;bottom:8px;z-index:2;font-family:var(--fr);font-size:22px;line-height:1.1;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.75)}
+.hub-card .nm i{display:block;font-style:normal;font-family:var(--fn);font-size:9.5px;letter-spacing:.24em;color:var(--pink2);margin-top:3px}
+.hub-card .meta{display:flex;flex-direction:column;gap:7px;padding:9px 11px 11px}
+.hub-card .from{font-size:11.5px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hub-card .prog{display:flex;align-items:center;gap:7px}
+.hub-card .bar{flex:1;height:5px;border-radius:5px;background:rgba(255,255,255,.13);overflow:hidden}
+.hub-card .bar i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,var(--cyan),var(--pink));box-shadow:0 0 8px rgba(255,120,200,.7)}
+.hub-card .ct{flex:none;font-family:var(--fn);font-size:12px;letter-spacing:.05em;color:var(--gold)}
+.hub-card .ct b{color:#fff}
+.hub-card .open{align-self:flex-start;font-family:var(--fr);font-size:11.5px;color:#fff;padding:4px 9px;border-radius:14px;background:linear-gradient(180deg,rgba(255,79,154,.85),rgba(200,40,120,.85));box-shadow:0 4px 12px -6px rgba(255,79,154,.9)}
+/* 아이돌 전용 사진첩 */
+#galIdolWrap{display:flex;flex-direction:column;gap:11px}
+.alb-top{display:flex;align-items:center;gap:7px;flex:none;margin:0 0 10px;min-width:0}
+.alb-list-btn{display:inline-flex;align-items:center;gap:4px;flex:none;height:36px;padding:0 11px 0 9px;border-radius:12px;border:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(255,255,255,.15),rgba(255,255,255,.04));color:#fff;font-family:var(--fr);font-size:13px;cursor:pointer;white-space:nowrap;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+.alb-list-btn:active{background:rgba(255,255,255,.22)}
+.alb-swipe{flex:1;min-width:0;display:flex;gap:6px;overflow-x:auto;overflow-y:hidden;padding:2px 1px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.alb-swipe::-webkit-scrollbar{display:none}
+.alb-chip{flex:none;display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 11px 0 6px;border-radius:17px;border:1px solid var(--line);
+  background:rgba(255,255,255,.06);color:var(--dim);font-family:var(--fr);font-size:13px;cursor:pointer;white-space:nowrap}
+.alb-chip img{width:22px;height:22px;border-radius:50%;object-fit:cover;object-position:50% 16%;display:block;box-shadow:0 0 0 1px rgba(255,255,255,.25)}
+.alb-chip.on{color:#31071f;background:linear-gradient(180deg,#ffe9a8,#ffc94d);border-color:transparent}
+.alb-chip.on img{box-shadow:0 0 0 1.5px #3a1a00}
+.idol-prof{position:relative;display:flex;align-items:center;gap:11px;padding:11px;border-radius:18px;overflow:hidden;
+  background:linear-gradient(140deg,rgba(56,26,104,.95),rgba(14,7,30,.96));border:1px solid var(--line);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.13),0 14px 30px -20px #000}
+.idol-prof .av{width:66px;height:84px;border-radius:13px;overflow:hidden;flex:none;box-shadow:0 0 0 1.5px rgba(255,207,92,.6),0 0 18px -6px rgba(255,120,200,.7)}
+.idol-prof .av img{width:100%;height:100%;object-fit:cover;object-position:50% 14%;display:block}
+.idol-prof .tt{flex:1;min-width:0}
+.idol-prof .tt b{display:block;font-family:var(--fr);font-size:21px;line-height:1.1;color:#fff}
+.idol-prof .tt b i{font-style:normal;font-family:var(--fn);font-size:10px;letter-spacing:.22em;color:var(--cyan);margin-left:7px}
+.idol-prof .ln{font-size:11.5px;line-height:1.5;color:var(--dim);margin-top:4px;word-break:keep-all}
+.idol-prof .ln em{font-style:normal;color:var(--pink2)}
+.idol-prof .tt .ln2 b{display:inline;font-family:var(--fn);font-size:12.5px;line-height:inherit;letter-spacing:.04em;color:var(--gold)}
+.idol-prof .ln2 b.nw2{color:#ffd88a}
+.idol-prof .ss{position:absolute;right:10px;top:10px;font-family:var(--fn);font-size:10px;letter-spacing:.16em;color:#2a0a1c;
+  background:linear-gradient(180deg,#ffe9a8,#ffc94d);padding:2px 7px;border-radius:5px;transform:rotate(4deg)}
+.alb-h2{display:flex;align-items:baseline;gap:7px;margin:4px 2px -2px;font-family:var(--fr);font-size:16px;color:#fff}
+.alb-h2 em{font-style:normal;font-family:var(--fn);font-size:9.5px;letter-spacing:.24em;color:var(--cyan)}
+.alb-h2 .c{margin-left:auto;font-family:var(--fn);font-size:12px;letter-spacing:.06em;color:var(--gold)}
+.vcards{display:flex;flex-direction:column;gap:9px}
+.vcard{position:relative;display:block;width:100%;padding:0;border:1px solid rgba(255,207,92,.42);border-radius:18px;overflow:hidden;cursor:pointer;text-align:left;color:#fff;
+  background:#1a0b34;box-shadow:0 14px 30px -18px #000,inset 0 0 0 1px rgba(255,255,255,.06);transition:transform .06s}
+.vcard:active{transform:scale(.985)}
+.vcard .vt{position:relative;display:block;aspect-ratio:16/10;overflow:hidden;background:linear-gradient(160deg,#2a1450,#0f0722)}
+.vcard .vt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 16%;display:block}
+.vcard.lock .vt img{filter:blur(10px) brightness(.3) saturate(.45)}
+.vcard .vt::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,2,14,.02) 34%,rgba(5,2,14,.9) 100%)}
+.vcard .play{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;display:grid;place-items:center;
+  font-size:21px;color:#22061a;padding-left:4px;background:linear-gradient(180deg,#fff,#ffc2e0);
+  box-shadow:0 0 0 6px rgba(255,255,255,.16),0 0 28px rgba(255,120,200,.85)}
+.vcard .lkv{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:4px;color:rgba(255,255,255,.85)}
+.vcard .lkv b{font-size:24px}
+.vcard .lkv span{font-family:var(--fn);font-size:10.5px;letter-spacing:.08em;color:rgba(255,210,235,.9)}
+.vcard .vtag{position:absolute;left:11px;top:10px;z-index:2;display:inline-flex;align-items:center;font-family:var(--fn);font-size:9.5px;letter-spacing:.18em;color:#2a0a1c;
+  background:linear-gradient(180deg,#ffe9a8,#ffc94d);padding:4px 8px;border-radius:6px;box-shadow:0 0 12px rgba(255,190,70,.6)}
+.vcard.lock .vtag{background:rgba(255,255,255,.16);color:var(--dim);box-shadow:none}
+.vcard .vinfo{position:absolute;left:12px;right:12px;bottom:10px;z-index:2}
+.vcard .vinfo b{display:block;font-family:var(--fr);font-size:18px;line-height:1.15;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.7)}
+.vcard .vinfo i{display:block;font-style:normal;font-family:var(--fn);font-size:10px;letter-spacing:.14em;color:var(--pink2);margin-top:3px}
+.vempty{padding:16px;border-radius:16px;border:1px dashed var(--line);text-align:center;font-size:12px;color:var(--faint)}
+.alb-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;position:relative;z-index:1}
+.movbar{position:relative;display:flex;align-items:center;gap:9px;width:100%;margin-top:8px;padding:8px 10px;border-radius:13px;border:1px solid rgba(255,79,154,.35);
+  cursor:pointer;text-align:left;color:var(--ink);background:linear-gradient(110deg,rgba(255,79,154,.22),rgba(95,230,255,.12));z-index:1}
+.movbar:active{transform:scale(.985)}
+.movbar .mi{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;flex:none;font-size:12px;padding-left:2px;color:#31071f;
+  background:linear-gradient(180deg,#fff,#ffb3d8);box-shadow:0 0 14px rgba(255,150,210,.7)}
+.movbar .mt{flex:1;min-width:0}
+.movbar .mt b{display:block;font-family:var(--fr);font-size:13.5px;line-height:1.2;color:#fff}
+.movbar .mt i{display:block;font-style:normal;font-family:var(--fn);font-size:9.5px;letter-spacing:.14em;color:var(--cyan);margin-top:2px}
+.movbar.lock{background:rgba(255,255,255,.05);border-color:var(--line)}
+.movbar.lock .mi{background:rgba(255,255,255,.14);color:#fff;box-shadow:none}
+.movbar.lock .mt b{color:var(--faint)}
+.movbar .badge{position:absolute;right:8px;top:-6px;font-family:var(--ft);font-size:9px;letter-spacing:.06em;padding:2px 6px;border-radius:5px;transform:rotate(4deg);color:#3a0020;background:linear-gradient(180deg,#ffe9a8,#ffc94d);box-shadow:0 0 10px rgba(255,190,70,.8)}
+
 /* ══════════ 풀스크린 뷰어 ══════════ */
 #mdView{position:fixed;inset:0;z-index:80;display:none;background:rgba(3,1,8,.97)}
 #mdView.on{display:block;animation:fade .18s ease}
@@ -1417,7 +1506,21 @@ body.playing #ambient{display:none}
       <button class="ig-hp" data-ig-heart type="button" aria-label="hearts"><svg class="hic" viewBox="0 0 24 24" aria-hidden="true"><use href="#igHeart"/></svg><b class="n">5</b><i class="t"></i></button>
       <span class="albTotal" id="galCount">0/9</span>
     </div>
-    <div class="scroller"><div class="note" id="galNote"></div>
+    <div class="alb-top" id="albTop" hidden>
+      <button type="button" class="alb-list-btn" id="btnAlbList">← <span data-kr="아이돌 목록" data-en="IDOLS">아이돌 목록</span></button>
+      <div class="alb-swipe" id="albSwipe"></div>
+    </div>
+    <div class="scroller">
+      <div id="galHubWrap">
+        <div class="note" id="galNote"></div>
+        <div class="gal-hub" id="galHub"></div>
+      </div>
+      <div id="galIdolWrap" hidden>
+        <div class="idol-prof" id="galIdolProf"></div>
+        <div class="alb-h2" id="galVidH2"></div>
+        <div class="vcards" id="galVidCards"></div>
+        <div class="alb-h2" id="galPhotoH2"></div>
+      </div>
       <div class="album" id="galGrid"></div></div>
     <div class="adband" id="adGallery"></div>
   </section>
@@ -2146,6 +2249,7 @@ var STAGE_DEF=[
 /* ── 28~36 · 글로벌 4번 연습생 스텔라 (원화는 3×3 스프라이트 시트 → 시작 시 data URL로 해석) ── */
 {c:3,no:1,sub:'MALIBU DAWN',subEn:'MALIBU DAWN',img:'c4s1',robe:'c4r1',sil:'g9_sil28',
  cr:[0.0,0.127,0.96,0.727],fy:0.5,mx:1,
+ vid:'gp_vid_c4.mp4',
  boss:{type:'serpent',sp:95,r:64,name:'샌드 서펜트',nameEn:'SAND SERPENT',ways:3},
  atk:['fan','break','inflate','fan'],speed:268,time:256,sats:2,sparks:2,itemGap:[4.8,7.0],pulse:{wreck:0.05,idle:[2.2,2.9]},
  kb:'kb1',
@@ -6903,7 +7007,7 @@ function go(name){
   if(name==='game'){requestAnimationFrame(resizeBoard);}
   if(name==='title'){titleSlides();}
   if(name==='select'){renderCarousel();}
-  if(name==='gallery'){renderRoster();}
+  if(name==='gallery'){galIdol=-1;renderRoster();}
   /* 화면별 BGM — 타이틀·선택·사진첩은 경쾌한 오락실 팝, 인게임은 아케이드 신스 */
   if(name==='game'){ /* 인게임 BGM은 스테이지 컷인에서 시작 */ }
   else if(name==='title'||name==='select'||name==='gallery'){Mus.title();}
@@ -7335,85 +7439,166 @@ function albumCounts(){
   for(var i=0;i<its.length;i++){if(its[i].open)got++;if(its[i].open&&isNewItem(its[i]))nw++;}
   return {got:got,tot:tot,nw:nw};
 }
-function renderRoster(){
+/* ══════════ 사진첩 — 1단계: 아이돌 허브 → 2단계: 아이돌 전용 사진첩 ══════════ */
+var galIdol=-1;
+function idolAlbumCounts(c0){
+  var its=albumItems(),list=charStages(c0),got=0,tot=0,nw=0;
+  for(var q=0;q<list.length;q++){
+    var mm=its.filter(function(o){return o.i===list[q];});
+    for(var k=0;k<mm.length;k++){tot++;if(mm[k].open)got++;if(mm[k].open&&isNewItem(mm[k]))nw++;}
+  }
+  return {got:got,tot:tot,nw:nw};
+}
+function galOpenIdol(c0){
+  galIdol=Math.max(0,Math.min(CHARS.length-1,c0|0));
+  renderRoster();
+  var sc=document.querySelector('#scrGallery .scroller');if(sc)sc.scrollTop=0;
+}
+function galShowHub(){
+  galIdol=-1;renderRoster();
+  var sc=document.querySelector('#scrGallery .scroller');if(sc)sc.scrollTop=0;
+}
+function renderGalHub(cnt){
+  var box=$('#galHub');if(!box)return;
+  box.innerHTML='';
+  for(var c0=0;c0<CHARS.length;c0++){
+    var ch=CHARS[c0],ic=idolAlbumCounts(c0),pct=ic.tot?Math.round(ic.got/ic.tot*100):0;
+    var b=document.createElement('button');b.type='button';b.className='hub-card';b.setAttribute('data-char',c0);
+    b.setAttribute('aria-label',(isKR()?ch.name:ch.nameEn)+' '+ic.got+'/'+ic.tot+' '+L('사진첩 열기','open album'));
+    b.innerHTML='<div class="pt"><img src="'+ch.port+'" alt="" loading="lazy">'+
+      '<span class="no">NO.0'+(c0+1)+'</span>'+
+      (ic.nw?'<span class="nw">NEW '+ic.nw+'</span>':'')+
+      '<span class="nm">'+esc(isKR()?ch.name:ch.nameEn)+'<i>'+ch.nameEn+'</i></span></div>'+
+      '<div class="meta"><div class="from">'+esc(isKR()?ch.prof.from:ch.prof.fromEn)+'</div>'+
+      '<div class="prog"><div class="bar"><i style="width:'+pct+'%"></i></div><span class="ct"><b>'+ic.got+'</b>/'+ic.tot+'</span></div>'+
+      '<span class="open">'+L('사진첩 열기','OPEN ALBUM')+' ›</span></div>';
+    (function(k){b.addEventListener('click',function(){Snd.ui();galOpenIdol(k);});})(c0);
+    box.appendChild(b);
+  }
+  var note=$('#galNote');
+  if(note)note.innerHTML=cnt.got
+    ?L('<b>'+esc(who())+'의 사진첩 '+cnt.got+'장 / '+cnt.tot+'장</b>','<b>'+esc(who())+'\'s album: '+cnt.got+' / '+cnt.tot+'</b>')+
+      (cnt.nw?' · <b style="color:var(--gold)">NEW '+cnt.nw+'</b>':'')+'<br>'+
+      L('아이돌 초상화를 누르면 그 아이돌만의 런웨이 영상과 사진을 모아 볼 수 있어요','Tap an idol to open her own runway video and photo collection')
+    :L('아직 열린 사진이 없어요. 아이돌을 누르면 해금 조건과 사진첩을 볼 수 있어요. 스테이지를 80% 넘게 깨면 1컷(시스루 로브)부터 들어옵니다.','No photos yet. Tap an idol to see her album and unlock conditions — clear a stage past 80% to collect her first cut.');
+}
+function renderIdolAlbum(c0,cnt){
+  var ch=CHARS[c0],list=charStages(c0),its=albumItems(),ic=idolAlbumCounts(c0);
+  /* 아이돌 전환 바 */
+  var sw=$('#albSwipe');
+  if(sw){
+    sw.innerHTML='';
+    for(var i=0;i<CHARS.length;i++){(function(k){
+      var ch2=CHARS[k];
+      var chip=document.createElement('button');chip.type='button';
+      chip.className='alb-chip'+(k===c0?' on':'');chip.setAttribute('data-char',k);
+      chip.setAttribute('aria-label',(isKR()?ch2.name:ch2.nameEn));
+      chip.innerHTML='<img src="'+ch2.port+'" alt=""><span>'+esc(isKR()?ch2.name:ch2.nameEn)+'</span>';
+      chip.addEventListener('click',function(){if(k===c0)return;Snd.ui();galOpenIdol(k);});
+      sw.appendChild(chip);
+    })(i);}
+  }
+  /* 아이돌 프로필 요약 */
+  var prof=$('#galIdolProf');
+  if(prof)prof.innerHTML='<div class="av"><img src="'+ch.port+'" alt=""></div>'+
+    '<div class="tt"><b>'+esc(isKR()?ch.name:ch.nameEn)+'<i>'+ch.nameEn+'</i></b>'+
+      '<div class="ln"><em>'+esc(isKR()?ch.prof.from:ch.prof.fromEn)+'</em> · '+esc(isKR()?ch.prof.job:ch.prof.jobEn)+'</div>'+
+      '<div class="ln ln2">'+L('사진첩 ','ALBUM ')+'<b>'+ic.got+'/'+ic.tot+'</b> · '+list.length+' STAGES'+
+        (ic.nw?' · <b class="nw2">NEW '+ic.nw+'</b>':'')+'</div>'+
+    '</div><span class="ss">SSR</span>';
+  /* 전용 런웨이 동영상 카드 */
+  var vids=its.filter(function(o){return o.kind==='motion'&&o.vid&&list.indexOf(o.i)>=0;});
+  var vh=$('#galVidH2');
+  if(vh)vh.innerHTML='<span class="t">'+L('런웨이 영상','RUNWAY VIDEO')+'</span><em>MOTION</em><span class="c">'+vids.filter(function(o){return o.open;}).length+'/'+vids.length+'</span>';
+  var vc=$('#galVidCards');
+  if(vc){
+    vc.innerHTML='';
+    for(var v=0;v<vids.length;v++){(function(it){
+      var c=document.createElement('button');c.type='button';
+      c.className='vcard'+(it.open?'':' lock');c.setAttribute('data-key',it.key);
+      c.setAttribute('aria-label',(isKR()?it.st.name:it.st.nameEn)+' STAGE '+pad2(it.st.no)+' '+L('런웨이 영상','runway video'));
+      c.innerHTML='<span class="vt"><img src="'+(it.st.pose2||it.st.img)+'" alt="">'+
+        (it.open?'<span class="play">▶</span>':'<span class="lkv"><b>🔒</b><span>'+itemNeed(it)+'</span></span>')+
+        '<span class="vtag">▶ RUNWAY · 6s</span>'+
+        '<span class="vinfo"><b>STAGE '+pad2(it.st.no)+' · '+esc(isKR()?it.st.sub:it.st.subEn)+'</b>'+
+          '<i>'+(it.open?L('탭하면 풀스크린으로 재생돼요','TAP TO PLAY FULLSCREEN'):itemNeed(it)+' · '+L('잠금','LOCKED'))+'</i></span></span>';
+      c.addEventListener('click',function(){
+        Snd.ui();
+        if(!it.open){toast(L('STAGE '+pad2(it.st.no)+'를 100% 클리어하면 런웨이 영상이 열려요','Clear STAGE '+pad2(it.st.no)+' to 100% to unlock the runway video'));return;}
+        Snd.unlock();openViewer(it.key,c0);
+      });
+      vc.appendChild(c);
+    })(vids[v]);}
+    if(!vids.length){var em=document.createElement('div');em.className='vempty';em.textContent=L('이 아이돌의 런웨이 영상은 아직 준비 중이에요','Runway video coming soon');vc.appendChild(em);}
+  }
+  /* 사진 컬렉션 — 스테이지별 로브/비키니 페어 + 감상 모션 바 */
+  var photos=its.filter(function(o){return o.kind!=='motion'&&list.indexOf(o.i)>=0;});
+  var ph=$('#galPhotoH2');
+  if(ph)ph.innerHTML='<span class="t">'+L('사진 컬렉션','PHOTO COLLECTION')+'</span><em>ROBE · BIKINI</em><span class="c">'+photos.filter(function(o){return o.open;}).length+'/'+photos.length+'</span>';
   var box=$('#galGrid');if(!box)return;
   box.innerHTML='';
-  var its=albumItems(),cnt=albumCounts();
-  var gc=$('#galCount');if(gc)gc.textContent=cnt.got+'/'+cnt.tot;
   function tile(it){
-    var c=document.createElement('button');
-    c.type='button';
-    c.className='shot'+(it.kind==='motion'?' reel':'')+(it.open?'':' lock');
-    var inner='';
-    if(it.kind==='motion'){
-      /* 감상 모션은 사진을 복제하지 않고 전용 릴 카드로 (잠금 상태에선 잠금 문구만) */
-      if(it.open){
-        inner='<div class="rl-wrap"><div class="rl-ic">▶</div>'+
-          '<div class="rl-tx">'+(it.vid?'RUNWAY VIDEO':'MOTION')+'</div>'+
-          '<div class="rl-bar"><i style="animation-delay:0s"></i><i style="animation-delay:.15s"></i>'+
-          '<i style="animation-delay:.3s"></i><i style="animation-delay:.45s"></i><i style="animation-delay:.6s"></i></div></div>';
-      }
-    }else{
-      inner='<img src="'+it.src+'" alt="" loading="lazy">';
-    }
-    c.innerHTML=inner+
+    var c=document.createElement('button');c.type='button';
+    c.className='shot'+(it.open?'':' lock');c.setAttribute('data-key',it.key);
+    c.innerHTML='<img src="'+it.src+'" alt="" loading="lazy">'+
       (it.open?'':('<div class="lk"><b>🔒</b><span>'+itemNeed(it)+'</span></div>'))+
       (it.open?'<span class="tag">'+esc(itemLabel(it))+'</span>':'')+
       (it.open&&isNewItem(it)?'<span class="badge">NEW</span>':'');
     c.addEventListener('click',function(){
       Snd.ui();
-      if(!it.open){
-        toast(L('STAGE '+pad2(it.st.no)+'를 '+itemNeed(it)+'하면 '+(it.kind==='motion'?'감상 모션이':'사진이')+' 들어와요',
-                'Clear STAGE '+pad2(it.st.no)+' · '+itemNeed(it)+' to collect this'));
-        return;
-      }
-      Snd.unlock();
-      openViewer(it.key);
+      if(!it.open){toast(L('STAGE '+pad2(it.st.no)+'를 '+itemNeed(it)+'하면 사진이 들어와요','Clear STAGE '+pad2(it.st.no)+' · '+itemNeed(it)+' to collect this photo'));return;}
+      Snd.unlock();openViewer(it.key,c0);
     });
     return c;
   }
-  for(var c0=0;c0<CHARS.length;c0++){
-    var ch=CHARS[c0],list=charStages(c0);
-    if(!list.length)continue;
-    var sec=document.createElement('div');sec.className='gal-sec';
-    var mineAll=0,gotAll=0;
-    for(var q=0;q<list.length;q++){
-      var mm=its.filter(function(o){return o.i===list[q];});
-      mineAll+=mm.length;gotAll+=mm.filter(function(o){return o.open;}).length;
-    }
-    var head=document.createElement('div');head.className='gal-sec-h';
-    head.innerHTML='<div class="av"><img src="'+ch.port+'" alt=""></div>'+
-      '<div class="tt"><b>'+esc(isKR()?ch.name:ch.nameEn)+'</b><i>'+ch.nameEn+' · '+list.length+' STAGES</i></div>'+
-      '<div class="nn">'+gotAll+'/'+mineAll+'</div>';
-    sec.appendChild(head);
-    for(var j=0;j<list.length;j++){
-      var idx=list[j],st=STAGES[idx];
-      var mine=its.filter(function(o){return o.i===idx;});
-      var got=mine.filter(function(o){return o.open;}).length;
-      var d=document.createElement('div');
-      d.className='alb';
-      var row=document.createElement('div');row.className='alb-row';
-      for(var k=0;k<mine.length;k++)row.appendChild(tile(mine[k]));
-      d.innerHTML=
-        '<div class="alb-h">'+
-          '<div class="nm">'+esc(isKR()?st.sub:st.subEn)+'<i>'+(isKR()?'스테이지':'STAGE')+' '+pad2(st.no)+' · '+(isKR()?st.name:st.nameEn)+'</i></div>'+
-          '<span class="ssr">SSR</span>'+
-          '<div class="ct"><b>'+got+'</b>/'+mine.length+'</div>'+
-        '</div>';
-      d.appendChild(row);
-      (function(ii){
-        var h=d.querySelector('.alb-h');
-        if(h)h.addEventListener('click',function(){Snd.ui();openCard(ii);});
-      })(idx);
-      sec.appendChild(d);
-    }
-    box.appendChild(sec);
+  function movbar(it){
+    var c=document.createElement('button');c.type='button';
+    c.className='movbar'+(it.open?'':' lock');c.setAttribute('data-key',it.key);
+    var lb=it.vid?L('감상 모션 · 런웨이 영상','MOTION · RUNWAY VIDEO'):L('감상 모션','MOTION');
+    c.innerHTML='<span class="mi">'+(it.open?'▶':'🔒')+'</span>'+
+      '<span class="mt"><b>'+lb+'</b><i>'+(it.open?(it.vid?'RUNWAY VIDEO · 6s LOOP':'MOTION · TAP TO PLAY'):itemNeed(it)+L(' · 잠금',' · LOCKED'))+'</i></span>'+
+      (it.open&&isNewItem(it)?'<span class="badge">NEW</span>':'');
+    c.addEventListener('click',function(){
+      Snd.ui();
+      if(!it.open){toast(L('STAGE '+pad2(it.st.no)+'를 '+itemNeed(it)+'하면 '+(it.vid?'런웨이 영상이':'감상 모션이')+' 들어와요','Clear STAGE '+pad2(it.st.no)+' · '+itemNeed(it)+' to collect this'));return;}
+      Snd.unlock();openViewer(it.key,c0);
+    });
+    return c;
   }
-  $('#galNote').innerHTML = cnt.got
-    ? L('<b>'+esc(who())+'의 사진첩 '+cnt.got+'장 / '+cnt.tot+'장</b>','<b>'+esc(who())+'\'s album: '+cnt.got+' / '+cnt.tot+'</b>')+
-      (cnt.nw?' · <b style="color:var(--gold)">NEW '+cnt.nw+'</b>':'')+'<br>'+
-      L('80% 클리어 = 1컷(시스루 로브) 전용 · 100% 클리어 = 2컷(비키니) + 감상 모션(런웨이 영상)','80% clear = cut 1 (sheer robe) only · 100% clear = cut 2 (bikini) + motion video')
-    : L('아직 사진이 없어요. 스테이지를 80% 넘게 깨면 1컷(시스루 로브)부터 사진첩에 들어옵니다.','No photos yet. Clear a stage past 80% to collect her first cut.');
+  for(var j=0;j<list.length;j++){
+    var idx=list[j],st=STAGES[idx];
+    var mine=its.filter(function(o){return o.i===idx;});
+    var got=mine.filter(function(o){return o.open;}).length;
+    var d=document.createElement('div');d.className='alb';
+    d.innerHTML='<div class="alb-h">'+
+        '<div class="nm">'+esc(isKR()?st.sub:st.subEn)+'<i>'+(isKR()?'스테이지':'STAGE')+' '+pad2(st.no)+' · '+(isKR()?st.name:st.nameEn)+'</i></div>'+
+        '<span class="ssr">SSR</span>'+
+        '<div class="ct"><b>'+got+'</b>/'+mine.length+'</div>'+
+      '</div>';
+    var row=document.createElement('div');row.className='alb-pair';
+    var mo=null;
+    for(var k=0;k<mine.length;k++){
+      if(mine[k].kind==='motion'){mo=mine[k];continue;}
+      row.appendChild(tile(mine[k]));
+    }
+    d.appendChild(row);
+    if(mo)d.appendChild(movbar(mo));
+    (function(ii){var h=d.querySelector('.alb-h');if(h)h.addEventListener('click',function(){Snd.ui();openCard(ii);});})(idx);
+    box.appendChild(d);
+  }
+}
+function renderRoster(){
+  if(galIdol>=CHARS.length)galIdol=-1;
+  var cnt=albumCounts();
+  var gc=$('#galCount');if(gc)gc.textContent=cnt.got+'/'+cnt.tot;
+  var hub=$('#galHubWrap'),iw=$('#galIdolWrap'),grid=$('#galGrid'),top=$('#albTop');
+  if(galIdol>=0){
+    if(hub)hub.hidden=true;if(iw)iw.hidden=false;if(grid)grid.hidden=false;if(top)top.hidden=false;
+    renderIdolAlbum(galIdol,cnt);
+  }else{
+    if(hub)hub.hidden=false;if(iw)iw.hidden=true;if(grid)grid.hidden=true;if(top)top.hidden=true;
+    renderGalHub(cnt);
+  }
 }
 
 /* ══════════════════════════ 감상 모션 엔진 ══════════════════════════
@@ -7744,8 +7929,9 @@ function vwPlayMotion(){
     if(pr&&pr.catch)pr.catch(function(){});
   }
 }
-function openViewer(key){
-  vwList=albumItems().filter(function(o){return o.open;});
+function openViewer(key,charOnly){
+  var allOpen=albumItems().filter(function(o){return o.open;});
+  vwList=(typeof charOnly==='number')?allOpen.filter(function(o){return o.st.char===charOnly;}):allOpen;
   var idx=0;
   for(var i=0;i<vwList.length;i++){if(vwList[i].key===key){idx=i;break;}}
   $('#mdView').classList.add('on');
@@ -8278,9 +8464,11 @@ window.addEventListener('keydown',function(e){
 });
 $('#btnGalBack').addEventListener('click',function(){
   Snd.ui();liveStop();
+  if(galIdol>=0){galShowHub();return;}
   if(galFrom==='game'&&running&&!dead&&!cleared){go('game');paused=false;lastT=0;return;}
   go(prog.unlocked>1?'select':'title');
 });
+$('#btnAlbList').addEventListener('click',function(){Snd.ui();galShowHub();});
 $('#btnCardClose').addEventListener('click',function(){
   Snd.ui();stopAud($('#cardAud'));liveStop();$('#mdCard').classList.remove('on');
 });
@@ -8670,6 +8858,8 @@ window.__gp={
   openSettings:openSettings,
   openCard:openCard,
   roster:function(){galFrom='title';go('gallery');},
+  openIdol:function(c){galOpenIdol(c);},
+  hub:function(){galShowHub();},
   setLang:setLang,
   hideEnds:function(){
     $('#mdEnd').classList.remove('on');$('#mdHelp').classList.remove('on');$('#mdSet').classList.remove('on');$('#mdCard').classList.remove('on');
