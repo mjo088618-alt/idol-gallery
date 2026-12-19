@@ -613,8 +613,9 @@ body.playing #ambient{display:none}
   aspect-ratio:3/4;background:linear-gradient(160deg,#2a1450,#0f0722);
   box-shadow:0 0 0 1px rgba(255,255,255,.16),0 10px 22px -14px #000}
 .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.shot img.sheet-crop{inset:auto;width:300%;height:300%;max-width:none;object-fit:cover}
 .shot:active{transform:scale(.975)}
-.shot.lock img{filter:blur(9px) brightness(.32) saturate(.45)}
+.shot.lock img{filter:blur(7px) brightness(.65) saturate(.75)}
 .shot .lk{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
   color:rgba(255,255,255,.72);text-align:center;padding:6px}
 .shot .lk b{font-size:17px;opacity:.85}
@@ -711,7 +712,8 @@ body.playing #ambient{display:none}
 .vcard:active{transform:scale(.985)}
 .vcard .vt{position:relative;display:block;aspect-ratio:16/10;overflow:hidden;background:linear-gradient(160deg,#2a1450,#0f0722)}
 .vcard .vt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 16%;display:block}
-.vcard.lock .vt img{filter:blur(10px) brightness(.3) saturate(.45)}
+.vcard .vt img.sheet-crop{inset:auto;width:300%;height:300%;max-width:none;object-fit:cover}
+.vcard.lock .vt img{filter:blur(8px) brightness(.6) saturate(.75)}
 .vcard .vt::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,2,14,.02) 34%,rgba(5,2,14,.9) 100%)}
 .vcard .play{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;display:grid;place-items:center;
   font-size:21px;color:#22061a;padding-left:4px;background:linear-gradient(180deg,#fff,#ffc2e0);
@@ -2749,17 +2751,21 @@ function ensureSlices(c){
   else if(!C5_READY&&!SLICE_BUSY[4]){ sliceCharSheets(1); }
 }
 function c4SliceSheets(){ SLICE_WANT[3]=true;SLICE_WANT[4]=true;if(!C4_READY&&!SLICE_BUSY[3])sliceCharSheets(0);if(!C5_READY&&!SLICE_BUSY[4])sliceCharSheets(1); }
+function sheetImgHTML(st,isRobe,src){
+  if(src&&src!==C4_PIX)return '<img src="'+src+'" alt="" loading="lazy">';
+  var def=null,i;for(i=0;i<SLICE_CHARS.length;i++)if(SLICE_CHARS[i].c===st.char){def=SLICE_CHARS[i];break;}
+  if(!def)return '<img src="'+(src||C4_PIX)+'" alt="" loading="lazy">';
+  var k=Math.max(0,(st.no|0)-1),col=k%C4_COLS,row=Math.floor(k/C4_COLS);
+  var sh=def.qs[isRobe?1:0];
+  return '<img class="sheet-crop" src="'+sh+'" alt="" style="left:'+(-col*100)+'%;top:'+(-row*100)+'%">';
+}
 function sliceCharSheets(ci){
   var def=SLICE_CHARS[ci]; if(!def)return;
   if(SLICE_BUSY[def.c])return; SLICE_BUSY[def.c]=true;
   var URLS=(def.c===3)?C4_URL:C5_URL, key=def.key;
   var pre2src={}; pre2src[key+'s']=def.qs[0]; pre2src[key+'r']=def.qs[1];
-  var sheets={}, pending=2, q=0, active=0, made=0, finished=false, order=[], k, applyT=0;
+  var sheets={}, pending=2, q=0, made=0, finished=false, order=[], k, applyT=0;
   for(k=0;k<C4_COLS*C4_ROWS;k++){ order.push([key+'s',k]); order.push([key+'r',k]); }
-  /* 한 프레임당 webp 0.94 인코딩은 200ms 안팎이 걸린다 — toBlob(비동기·스레드 인코딩)을
-     BATCH개씩 동시에 돌린 뒤 FileReader로 data:image/webp;base64 URL로 받아, 같은 형식 그대로
-     훨씬 짧은 시간에 18컷을 준비한다. 메인 스레드를 오래 붙잡지 않아 홈 조작도 끊기지 않는다. */
-  var BATCH=6;
   function finish(){ if(applyT){clearTimeout(applyT);applyT=0;} SLICE_BUSY[def.c]=false;
     if(made>0){ if(def.c===3)C4_READY=true; else C5_READY=true; applyC4(); }
     if((!URLS[key+'s1']||!URLS[key+'r1'])&&SLICE_TRY[def.c]++<2){ setTimeout(function(){sliceCharSheets(ci);},1500); return; }
@@ -2774,55 +2780,26 @@ function sliceCharSheets(ci){
     cx.drawImage(im,(kj%C4_COLS)*tw,Math.floor(kj/C4_COLS)*th,tw,th,0,0,tw,th);
     return cv;
   }
-  function blobToURL(blob,cb){
-    try{
-      var fr=new FileReader();
-      fr.onload=function(){ cb((typeof fr.result==='string')?fr.result:''); };
-      fr.onerror=function(){ cb(''); };
-      fr.readAsDataURL(blob);
-    }catch(e){ cb(''); }
-  }
-  /* applyC4는 전체 화면을 다시 그리므로(applyLang) 컷마다 부르지 않고 잠깐 모아서 한 번만 —
-     마지막 컷은 finish()에서 반드시 반영된다 */
-  function queueApply(){ if(applyT)return; applyT=setTimeout(function(){applyT=0;applyC4();},140); }
+  function queueApply(){ if(applyT)return; applyT=setTimeout(function(){applyT=0;applyC4();},120); }
   function takeURL(url,pre,kj){
-    if(url&&(url.indexOf('blob:')===0||url.length>256)){ URLS[pre+(kj+1)]=url; made++; if(kj===0||pre.slice(-1)==='r')queueApply(); }
+    if(url&&url.length>256){ URLS[pre+(kj+1)]=url; made++; if(kj===0||pre.slice(-1)==='r')queueApply(); }
   }
   function pump(){
     if(finished)return;
-    while(active<BATCH&&q<order.length){
-      var pre=order[q][0], kj=order[q][1]; q++;
-      var im=sheets[pre]; if(!im)continue;
-      var cv=makeCV(im,kj); if(!cv)continue;
-      active++;
-      (function(cv,pre,kj){
-        var settled=false;
-        function settle(url){
-          if(settled)return; settled=true;
-          takeURL(url,pre,kj);
-          try{cv.width=0;cv.height=0;}catch(e){}
-          active--; pump();
-        }
-        try{
-          cv.toBlob(function(blob){
-            if(blob&&blob.size>0){
-              if(typeof URL!=='undefined'&&URL.createObjectURL){
-                try{ settle(URL.createObjectURL(blob)); return; }catch(e0){}
-              }
-              blobToURL(blob,function(url){
-                if(url&&url.length>256&&url.indexOf('data:image/')===0){ settle(url); return; }
-                var u2=''; try{u2=cv.toDataURL('image/jpeg',0.92);}catch(e2){ u2=''; }
-                settle(u2);
-              });
-            }else{
-              var u3=''; try{u3=cv.toDataURL('image/jpeg',0.92);}catch(e4){ u3=''; }
-              settle(u3);
-            }
-          },'image/jpeg',0.92);
-        }catch(e){ settle(''); }
-      })(cv,pre,kj);
+    if(q>=order.length){ finished=true; finish(); return; }
+    var pre=order[q][0], kj=order[q][1]; q++;
+    var im=sheets[pre];
+    if(im){
+      var cv=makeCV(im,kj);
+      if(cv){
+        var u='';
+        try{ u=cv.toDataURL('image/jpeg',0.90); }catch(e1){ u=''; }
+        if(!u||u.indexOf('data:image/')!==0){ try{ u=cv.toDataURL('image/png'); }catch(e2){ u=''; } }
+        takeURL(u,pre,kj);
+        try{cv.width=0;cv.height=0;}catch(e){}
+      }
     }
-    if(!finished&&active===0&&q>=order.length){ finished=true; finish(); }
+    setTimeout(pump, 0);
   }
   for(var n=0;n<2;n++){(function(pre){
     var im=new Image();
@@ -7973,7 +7950,7 @@ function renderIdolAlbum(c0,cnt){
       var c=document.createElement('button');c.type='button';
       c.className='vcard'+(it.open?'':' lock');c.setAttribute('data-key',it.key);
       c.setAttribute('aria-label',(isKR()?it.st.name:it.st.nameEn)+' STAGE '+pad2(it.st.no)+' '+L('런웨이 영상','runway video'));
-      c.innerHTML='<span class="vt"><img src="'+(it.st.pose2||it.st.img)+'" alt="">'+
+      c.innerHTML='<span class="vt">'+sheetImgHTML(it.st,false,(it.st.pose2||it.st.img))+
         (it.open?'<span class="play">▶</span>':'<span class="lkv"><b>🔒</b><span>'+itemNeed(it)+'</span></span>')+
         '<span class="vtag">▶ RUNWAY · 6s</span>'+
         '<span class="vinfo"><b>STAGE '+pad2(it.st.no)+' · '+esc(isKR()?it.st.sub:it.st.subEn)+'</b>'+
@@ -7996,7 +7973,7 @@ function renderIdolAlbum(c0,cnt){
   function tile(it){
     var c=document.createElement('button');c.type='button';
     c.className='shot'+(it.open?'':' lock');c.setAttribute('data-key',it.key);
-    c.innerHTML='<img src="'+it.src+'" alt="" loading="lazy">'+
+    c.innerHTML=sheetImgHTML(it.st,it.kind==='robe',it.src)+
       (it.open?'':('<div class="lk"><b>🔒</b><span>'+itemNeed(it)+'</span></div>'))+
       (it.open?'<span class="tag">'+esc(itemLabel(it))+'</span>':'')+
       (it.open&&isNewItem(it)?'<span class="badge">NEW</span>':'');
