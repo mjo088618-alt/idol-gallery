@@ -8276,7 +8276,7 @@ function MoEngine(canvas){
     if(!fired){fired=true;if(readyCb){var cb=readyCb;readyCb=null;try{cb();}catch(e){}}}
   }
   return {
-    play:function(src,mx,onReady){
+    play:function(src,mx,onReady,st,isRobe){
       pres=MO_PRESETS[mx]||MO_PRESETS[1];
       seed=(mx||1)*1.37;
       readyCb=onReady||null;fired=false;
@@ -8286,12 +8286,13 @@ function MoEngine(canvas){
         run=true;
         if(!raf){last=0;raf=requestAnimationFrame(frame);}
       }
-      if(src===srcNow&&img){start();return;}
-      srcNow=src;
-      var im=new Image();
-      im.onload=function(){img=im;makeBg();resize();start();};
-      im.onerror=function(){run=false;};
-      im.src=src;
+      var cacheKey=src+(st?('#'+st.id+(isRobe?'r':'s')):'');
+      if(cacheKey===srcNow&&img){start();return;}
+      srcNow=cacheKey;
+      loadArt(src,function(im){
+        if(!im){run=false;return;}
+        img=im;makeBg();resize();start();
+      },st,isRobe);
     },
     stop:function(){run=false;if(raf){cancelAnimationFrame(raf);raf=0;}},
     resize:resize,
@@ -8390,7 +8391,7 @@ function vwPlayMotion(){
     try{
       if(!vwMo)vwMo=MoEngine(cv);
       ok=true;
-      vwMo.play(it.src,(it.st&&it.st.mx)||1,function(){if(stg)stg.classList.add('mo');});
+      vwMo.play(it.src,(it.st&&it.st.mx)||1,function(){if(stg)stg.classList.add('mo');},it.st,it.kind==='robe');
     }catch(e){ok=false;}
   }
   if(!ok&&stg)stg.classList.remove('mo');
@@ -8616,7 +8617,7 @@ function showStartMedia(){
       if(!shMo)shMo=MoEngine(cv);
       ok=true;
       img.style.display='';
-      shMo.play(src,st.mx||1,function(){img.style.display='none';});
+      shMo.play(src,st.mx||1,function(){img.style.display='none';},st,!showPerfect);
     }catch(e){ok=false;}
   }
   if(!ok){img.style.display='';zoom.className='sh-zoom '+(st.kb||'kb1');void zoom.offsetWidth;}
@@ -8999,7 +9000,7 @@ $('#vwVid').addEventListener('error',function(){
   stg.classList.remove('vd');stg.classList.add('mo');
   var img=$('#vwImg'),cv=$('#vwCv');
   if(img)img.style.display='';
-  try{ if(cv){ if(!vwMo)vwMo=MoEngine(cv); vwMo.play(it.src,(it.st&&it.st.mx)||1,function(){}); } }catch(e){}
+  try{ if(cv){ if(!vwMo)vwMo=MoEngine(cv); vwMo.play(it.src,(it.st&&it.st.mx)||1,function(){},it.st,it.kind==='robe'); } }catch(e){}
 });
 $('#vwAud').addEventListener('timeupdate',function(){
   var a=$('#vwAud'),f=$('#vwProgFill');
