@@ -2746,12 +2746,9 @@ function ensureSlices(c){
   if(c!==3&&c!==4)return;
   SLICE_WANT[c]=true;
   if(c===3){ if(!C4_READY&&!SLICE_BUSY[3])sliceCharSheets(0); }
-  else if(!C5_READY&&!SLICE_BUSY[4]){
-    if(!SLICE_BUSY[3])sliceCharSheets(1);
-    else setTimeout(function(){ensureSlices(4);},250);
-  }
+  else if(!C5_READY&&!SLICE_BUSY[4]){ sliceCharSheets(1); }
 }
-function c4SliceSheets(){ SLICE_WANT[3]=true;SLICE_WANT[4]=true;sliceCharSheets(0); }
+function c4SliceSheets(){ SLICE_WANT[3]=true;SLICE_WANT[4]=true;if(!C4_READY&&!SLICE_BUSY[3])sliceCharSheets(0);if(!C5_READY&&!SLICE_BUSY[4])sliceCharSheets(1); }
 function sliceCharSheets(ci){
   var def=SLICE_CHARS[ci]; if(!def)return;
   if(SLICE_BUSY[def.c])return; SLICE_BUSY[def.c]=true;
@@ -2789,7 +2786,7 @@ function sliceCharSheets(ci){
      마지막 컷은 finish()에서 반드시 반영된다 */
   function queueApply(){ if(applyT)return; applyT=setTimeout(function(){applyT=0;applyC4();},140); }
   function takeURL(url,pre,kj){
-    if(url&&url.length>256){ URLS[pre+(kj+1)]=url; made++; if(kj===0||pre.slice(-1)==='r')queueApply(); }
+    if(url&&(url.indexOf('blob:')===0||url.length>256)){ URLS[pre+(kj+1)]=url; made++; if(kj===0||pre.slice(-1)==='r')queueApply(); }
   }
   function pump(){
     if(finished)return;
@@ -2809,18 +2806,19 @@ function sliceCharSheets(ci){
         try{
           cv.toBlob(function(blob){
             if(blob&&blob.size>0){
+              if(typeof URL!=='undefined'&&URL.createObjectURL){
+                try{ settle(URL.createObjectURL(blob)); return; }catch(e0){}
+              }
               blobToURL(blob,function(url){
                 if(url&&url.length>256&&url.indexOf('data:image/')===0){ settle(url); return; }
-                var u2=''; try{u2=cv.toDataURL('image/webp',C4_Q);}catch(e1){ u2=''; }
-                if(u2.indexOf('data:image/webp')!==0){ try{u2=cv.toDataURL('image/jpeg',C4_Q);}catch(e2){ u2=''; } }
+                var u2=''; try{u2=cv.toDataURL('image/jpeg',0.92);}catch(e2){ u2=''; }
                 settle(u2);
               });
             }else{
-              var u3=''; try{u3=cv.toDataURL('image/webp',C4_Q);}catch(e3){ u3=''; }
-              if(u3.indexOf('data:image/webp')!==0){ try{u3=cv.toDataURL('image/jpeg',C4_Q);}catch(e4){ u3=''; } }
+              var u3=''; try{u3=cv.toDataURL('image/jpeg',0.92);}catch(e4){ u3=''; }
               settle(u3);
             }
-          },'image/webp',C4_Q);
+          },'image/jpeg',0.92);
         }catch(e){ settle(''); }
       })(cv,pre,kj);
     }
@@ -9563,6 +9561,7 @@ window.__gp={
       log:dbg.slice(),state:prog.state,name:playerName,unlocked:prog.unlocked,best:prog.best,stars:prog.stars};
   }
 };
+setTimeout(c4SliceSheets,120);
 })();
 
 </script>
