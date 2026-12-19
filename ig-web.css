@@ -72,3 +72,7 @@ html[data-web] body{background:#05030c}
 #scrGallery .adband{margin:6px 0 2px}
 
 @media (max-height:700px){ .adband{display:none} }
+
+/* 2026-12-20 홈 개편 — 웹 하트 칩은 우상단(설정 아래)으로: 홈 쇼케이스 얼굴·썸네일과 겹치지 않게 */
+#scrTitle .ig-hp.tl{left:auto;right:14px;top:calc(var(--st) + 48px);height:30px;font-size:14px}
+@media (max-height:720px){ #scrTitle .ig-hp.tl{top:calc(var(--st) + 44px);height:26px;font-size:13px} }
