@@ -1472,6 +1472,207 @@ body.playing #ambient{display:none}
   .hud-pct{font-size:26px}.hud-goal{font-size:18px}.hud-p1 span{font-size:16px;min-width:38px}
   .meter20{height:33px}.meter20 .m-track{height:20px}
 }
+
+
+/* ══════════════════════════════════════════════════════════════════════
+   💎 LUXURY BOUTIQUE 마감 — 샴페인골드 헤어라인 · 벨벳 미드나이트 글래스
+   · 순수 CSS (에셋 0KB 추가 — 오프라인 영상·로직 무변경)
+   ══════════════════════════════════════════════════════════════════════ */
+:root{
+  --lx-rim:linear-gradient(135deg,rgba(255,224,172,.66) 0%,rgba(255,206,152,.30) 40%,rgba(255,138,180,.26) 100%);
+  --lx-rim-soft:linear-gradient(135deg,rgba(255,224,172,.44) 0%,rgba(255,138,180,.20) 100%);
+}
+
+/* ── 1) 벨벳 미드나이트 배경 + 로즈골드 광택 ───────────────────────── */
+#scene{background:
+  radial-gradient(120% 60% at 50% -14%,rgba(255,186,140,.17) 0%,rgba(255,186,140,0) 60%),
+  radial-gradient(150% 72% at 50% -20%,#35195e 0%,#1d0f40 34%,#0a0519 64%,#04020a 100%)}
+#scene .sun{background:radial-gradient(closest-side,rgba(255,160,180,.30),rgba(255,176,120,.13) 42%,rgba(140,70,230,.12) 56%,transparent 74%)}
+#scene .horizon{background:radial-gradient(56% 74% at 50% 62%,rgba(255,150,150,.20),rgba(120,70,220,.10) 46%,transparent 74%)}
+#scene .vp{background:radial-gradient(120% 90% at 50% 46%,transparent 40%,rgba(2,1,8,.68) 100%)}
+body.playing #scene{background:#050409}
+.h-bg{background:
+  radial-gradient(86% 40% at 50% -2%,rgba(255,206,160,.20) 0%,rgba(255,206,160,0) 66%),
+  radial-gradient(70% 44% at 50% 106%,rgba(255,79,154,.14) 0%,rgba(255,79,154,0) 72%),
+  linear-gradient(180deg,#0e0819 0%,#080411 52%,#04020a 100%)}
+
+/* ── 2) 샴페인골드 메탈 헤어라인 림 (공용 1px 그라디언트 보더) ────── */
+.h-hero::after,.alb::before,.idol-prof::after,.hub-card::after,.vcard::after,
+.scard::after,.shot::after,.h-start::after,.btn.arcade:not(.locked)::after,
+#mdView .vw-b::after{
+  content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:7;
+  padding:1px;background:var(--lx-rim);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  mask-composite:exclude;
+}
+/* 히어로 초상화 — 깊은 벨벳 그림자 + 골드 헤어라인 */
+.h-hero{box-shadow:0 24px 54px -22px rgba(0,0,0,.96),0 0 0 1px rgba(255,224,172,.14),0 0 60px -22px var(--accA,rgba(255,79,154,.85))}
+
+/* ── 3) 홈 — 6인 셀렉터 바 · 글로시 CTA ───────────────────────────── */
+.h-logo i{color:rgba(255,228,192,.86)}
+.h-count{color:rgba(255,234,208,.78)}
+.h-th{color:rgba(255,246,236,.80);font-size:10.5px;text-shadow:0 1px 3px rgba(0,0,0,.85)}
+.h-th .pic{border-color:rgba(255,224,172,.32);box-shadow:0 4px 12px -4px #000,inset 0 0 0 1px rgba(0,0,0,.35)}
+.h-th.on{color:#fff;font-weight:700;text-shadow:0 0 10px rgba(255,196,120,.85),0 1px 2px rgba(0,0,0,.9)}
+.h-th.on .pic{border-color:#ffe6ba;
+  box-shadow:0 0 0 2px #ffd98a,0 0 0 4px rgba(255,138,120,.50),0 0 22px 3px rgba(255,150,120,.85),0 6px 14px -4px #000}
+.h-start{color:#fff;
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.62) 0px,rgba(255,255,255,.10) 7px,rgba(255,255,255,0) 16px),
+    linear-gradient(180deg,#ffd0e6 0%,#ff70b8 24%,#ff2f86 58%,#c20a5a 100%);
+  box-shadow:0 14px 30px -12px rgba(255,47,134,.95),0 0 0 1px rgba(255,224,172,.42),
+    inset 0 1px 0 rgba(255,255,255,.78),inset 0 -3px 0 rgba(120,6,60,.35)}
+.h-start:active{transform:translateY(2px) scale(.985);
+  box-shadow:0 5px 14px -8px rgba(255,47,134,.9),0 0 0 1px rgba(255,224,172,.36),inset 0 1px 0 rgba(255,255,255,.6)}
+.h-start b{text-shadow:0 2px 10px rgba(70,0,36,.62),0 1px 0 rgba(120,10,60,.5)}
+.h-view{border-color:rgba(255,224,172,.32);color:#fff;
+  background:linear-gradient(180deg,rgba(40,22,66,.74),rgba(12,6,26,.76));
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 10px 22px -14px #000}
+.h-view:active{background:linear-gradient(180deg,rgba(72,42,104,.8),rgba(24,12,44,.82))}
+.h-row .t-mini{border-color:rgba(255,224,172,.24);
+  background:linear-gradient(180deg,rgba(36,20,60,.62),rgba(12,6,26,.62))}
+.h-nav{width:42px;height:54px;border-color:rgba(255,224,172,.34);
+  background:linear-gradient(180deg,rgba(40,22,66,.58),rgba(10,5,22,.62));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 8px 18px -10px #000}
+.h-nav:active{background:linear-gradient(180deg,rgba(255,150,200,.88),rgba(255,60,140,.92));color:#fff}
+@media (max-width:374px){#scrGallery .topbar h2 em{display:none}}</new_string>
+
+/* ── 4) 오디션 스카우트 — 스테이지 타일 · 글로시 시작 버튼 ───────── */
+.scard{border-color:rgba(255,224,172,.22);background:#0d0820}
+.scard .scno{left:4px;top:3px;padding:2px 6px;border-radius:999px;background:rgba(8,8,14,.68);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid rgba(255,224,172,.34);
+  color:#ffe2ae;font-weight:600;font-size:8.5px;letter-spacing:.08em;text-shadow:none}
+.scard.on{border-color:rgba(255,224,172,.92);
+  box-shadow:0 0 0 1.5px rgba(255,214,140,.85),0 0 22px -6px rgba(255,170,120,.65),0 10px 22px -14px #000}
+.scard.on .scno{background:linear-gradient(180deg,#fff0c4,#ffc94d);color:#3a2400;border-color:transparent;box-shadow:0 0 12px rgba(255,190,70,.8)}
+.icard .icount{background:rgba(8,8,14,.68);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  color:#ffe2ae;font-weight:600;border:1px solid rgba(255,224,172,.44);border-radius:999px;padding:4px 9px;
+  box-shadow:0 6px 14px -8px rgba(0,0,0,.95);text-shadow:0 1px 2px rgba(0,0,0,.9)}
+.icard .ifull{background:rgba(8,8,14,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  color:#ffd98a;font-family:var(--fn);font-weight:600;font-size:11px;letter-spacing:.04em;
+  border:1px solid rgba(255,217,138,.55);border-radius:999px;padding:4px 10px;
+  box-shadow:0 6px 14px -8px rgba(0,0,0,.95);text-shadow:0 1px 2px rgba(0,0,0,.9)}
+.btn.arcade:not(.locked){overflow:hidden;color:#fff;
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.60) 0px,rgba(255,255,255,.10) 6px,rgba(255,255,255,0) 13px),
+    linear-gradient(180deg,#ffd0e6 0%,#ff70b8 24%,#ff2f86 58%,#c20a5a 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.78),inset 0 -3px 0 rgba(120,6,60,.35),
+    0 6px 0 #8d1449,0 16px 28px -12px rgba(255,47,134,.95),0 0 0 1px rgba(255,224,172,.42)}
+.btn.arcade:not(.locked) b{color:#fff;text-shadow:0 2px 6px rgba(70,0,36,.62)}
+.btn.arcade:not(.locked) i{opacity:.92;color:#fff;text-shadow:0 1px 4px rgba(70,0,36,.55)}
+.btn.arcade:not(.locked):active{transform:translateY(4px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 2px 0 #8d1449,0 6px 14px -10px rgba(255,47,134,.85),0 0 0 1px rgba(255,224,172,.36)}
+
+/* ── 5) 사진첩 허브 · 아이돌 앨범 — 벨벳 글래스 카드 ─────────────── */
+.alb,.hub-card{background:
+  radial-gradient(110% 70% at 50% -16%,rgba(255,206,160,.13),transparent 62%),
+  linear-gradient(152deg,rgba(44,22,78,.95) 0%,rgba(15,8,30,.97) 62%,rgba(9,5,20,.98) 100%);
+  border-color:rgba(255,224,172,.20);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 18px 38px -22px #000}
+.idol-prof{background:
+  radial-gradient(100% 80% at 88% -20%,rgba(255,196,150,.16),transparent 60%),
+  linear-gradient(140deg,rgba(44,22,78,.96),rgba(13,7,28,.97));
+  border-color:rgba(255,224,172,.22);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 16px 32px -22px #000}
+#scrGallery .note{color:#d6c6ea}
+.hub-card .no{left:7px;top:6px;padding:2px 7px 3px;border-radius:999px;background:rgba(8,8,14,.66);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid rgba(255,224,172,.34);
+  color:#ffe2ae;font-weight:600;font-size:8.5px;letter-spacing:.14em;text-shadow:none}
+.vcard .vtag{background:rgba(8,8,14,.68);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  color:#ffe2ae;font-weight:600;font-size:10px;letter-spacing:.16em;padding:5px 10px;border-radius:999px;
+  border:1px solid rgba(255,224,172,.44);box-shadow:0 6px 14px -8px rgba(0,0,0,.95);text-shadow:0 1px 2px rgba(0,0,0,.9)}
+.vcard.lock .vtag{background:rgba(10,6,18,.66);color:rgba(255,255,255,.72);border-color:rgba(255,255,255,.22);text-shadow:none}
+.shot .badge{transform:none;background:rgba(8,8,14,.70);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  color:#ffe2ae;font-family:var(--fn);font-weight:600;font-size:11px;letter-spacing:.06em;
+  padding:3px 8px;border-radius:999px;border:1px solid rgba(255,224,172,.46);
+  box-shadow:0 6px 14px -8px rgba(0,0,0,.95);text-shadow:0 1px 2px rgba(0,0,0,.9)}
+.vcard .vinfo b{text-shadow:0 2px 10px rgba(0,0,0,.9),0 1px 2px rgba(0,0,0,.9)}
+
+/* ── 6) 풀스크린 뷰어 — 고대비 하단 스크림 필 · 44px+ 터치 타깃 ──── */
+#mdView{background:
+  radial-gradient(120% 56% at 50% -8%,rgba(255,176,130,.12),transparent 62%),
+  linear-gradient(180deg,rgba(8,4,16,.975),rgba(3,1,8,.985))}
+#mdView .vw-bar{padding:calc(var(--st) + 10px) 12px 12px;
+  background:linear-gradient(rgba(5,2,12,.94) 0%,rgba(5,2,12,.55) 62%,transparent 100%)}
+#mdView .vw-x{width:44px;height:44px;font-size:17px;border-color:rgba(255,224,172,.34);
+  background:linear-gradient(180deg,rgba(40,22,66,.72),rgba(12,6,26,.72));
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 8px 20px -10px #000}
+#mdView .vw-x:active{background:rgba(255,255,255,.18)}
+#mdView .vw-tt b{text-shadow:0 2px 10px rgba(0,0,0,.8)}
+#mdView .vw-tt i{color:#ffdca8;letter-spacing:.16em;text-shadow:0 1px 3px rgba(0,0,0,.8)}
+#mdView .vw-cnt{color:rgba(255,238,214,.92);font-size:12.5px}
+#mdView .vw-nav{width:46px;height:46px;font-size:23px;border-color:rgba(255,224,172,.34);
+  background:rgba(10,5,22,.64);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 8px 20px -10px #000}
+#mdView .vw-nav.l{left:6px}
+#mdView .vw-nav.r{right:6px}
+#mdView .vw-prog{left:16px;right:16px;bottom:calc(var(--sb) + 80px);height:4px;border-radius:4px;
+  background:rgba(255,255,255,.14);box-shadow:0 2px 10px rgba(0,0,0,.6)}
+#mdView .vw-prog i{background:linear-gradient(90deg,#ffe0a8,#ff6ab0 60%,#ff2f86);box-shadow:0 0 12px rgba(255,140,190,.85)}
+/* 하단 안내 — 밝은 배경 위에서도 읽히는 프로스트 다크 알약 (대비 ≥ 7:1) */
+#mdView .vw-hint{left:50%;right:auto;transform:translateX(-50%);width:max-content;max-width:calc(100% - 20px);
+  bottom:calc(var(--sb) + 96px);padding:6px 14px 7px;border-radius:17px;
+  background:rgba(8,8,14,.80);
+  -webkit-backdrop-filter:blur(10px) saturate(1.2);backdrop-filter:blur(10px) saturate(1.2);
+  border:1px solid rgba(255,224,172,.38);
+  box-shadow:0 10px 24px -12px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.14);
+  color:#fff;font-family:var(--fb);font-weight:600;font-size:clamp(10px,2.85vw,11px);letter-spacing:.02em;line-height:1.45;
+  text-shadow:0 1px 2px rgba(0,0,0,.9);text-align:center;text-wrap:balance;white-space:normal;word-break:keep-all}
+#mdView .vw-foot{gap:8px;padding:10px 12px calc(var(--sb) + 12px);
+  background:linear-gradient(transparent,rgba(5,2,12,.86) 42%,rgba(5,2,12,.97) 100%)}
+#mdView .vw-foot::before{content:'';position:absolute;left:14px;right:14px;top:1px;height:1px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(255,224,172,.45),transparent)}
+#mdView .vw-b{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  min-height:46px;padding:12px 8px;border-radius:15px;border:1px solid rgba(255,224,172,.26);
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.50) 0px,rgba(255,255,255,.08) 5px,rgba(255,255,255,0) 11px),
+    linear-gradient(180deg,rgba(46,26,74,.78),rgba(14,7,28,.82));
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  color:#fff;font-family:var(--fr);font-size:13px;letter-spacing:.01em;white-space:nowrap;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 8px 18px -12px #000}
+#mdView .vw-b:active{transform:translateY(1px) scale(.985);
+  background:linear-gradient(180deg,rgba(72,42,106,.82),rgba(24,12,44,.84))}
+#mdView .vw-b.on{background:linear-gradient(180deg,#fff2ca,#ffc94d 62%,#f0a63a);color:#3a2400;border-color:transparent;
+  text-shadow:none;box-shadow:0 8px 18px -10px rgba(255,190,70,.9),inset 0 1px 0 rgba(255,255,255,.8)}
+#mdView .vw-b.small{flex:.86;font-size:clamp(11px,3.05vw,12.5px);padding:12px 4px;gap:4px}
+#mdView .vw-b.go{flex:1.42;border:0;color:#fff;font-weight:700;font-size:clamp(12px,3.35vw,13.5px);padding:12px 6px;
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.62) 0px,rgba(255,255,255,.10) 6px,rgba(255,255,255,0) 13px),
+    linear-gradient(180deg,#ffd0e6 0%,#ff70b8 24%,#ff2f86 58%,#c20a5a 100%);
+  box-shadow:0 12px 26px -12px rgba(255,47,134,.95),inset 0 1px 0 rgba(255,255,255,.78),inset 0 -3px 0 rgba(120,6,60,.32)}
+#mdView .vw-b.go:active{transform:translateY(2px) scale(.985);
+  box-shadow:0 5px 12px -8px rgba(255,47,134,.9),inset 0 1px 0 rgba(255,255,255,.6)}
+#mdView .vw-b.go span{text-shadow:0 2px 6px rgba(70,0,36,.6)}
+
+/* ── 7) 모달 — 샴페인 헤어라인 ───────────────────────────────────── */
+.mcard{border-color:rgba(255,224,172,.30);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 26px 60px -14px #000,0 0 70px -22px rgba(255,158,120,.55)}
+.goal-card{border-color:rgba(255,224,172,.58)}
+
+/* ── 8) 게임 보드 — 골드·옵시디언 베벨 림 (평면 은색 테두리 대체) ── */
+body.playing #boardArea{background:
+  radial-gradient(70% 46% at 50% 40%,rgba(255,170,120,.10),transparent 70%),
+  radial-gradient(120% 70% at 50% 0%,rgba(48,22,84,.42),transparent 62%),
+  #07050d}
+body.playing #board{box-shadow:0 22px 44px -22px rgba(0,0,0,.95),0 0 0 1px rgba(8,5,14,.95),0 0 34px -12px rgba(255,190,120,.35)}
+body.playing #board::after{content:'';position:absolute;inset:0;z-index:8;pointer-events:none;border-radius:16px;
+  padding:3px;
+  background:linear-gradient(135deg,#fff2cf 0%,#e0aa52 16%,#8a5a2a 36%,#221427 50%,#a86b38 64%,#ffd898 82%,#fff0c8 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  mask-composite:exclude}
+body.playing #board::before{content:'';position:absolute;inset:3px;z-index:8;pointer-events:none;border-radius:13px;
+  box-shadow:inset 0 0 0 1px rgba(8,5,14,.85),inset 0 0 16px rgba(0,0,0,.45)}
+body.playing #board.frozen::after{
+  background:linear-gradient(135deg,#effdff 0%,#8fe0ff 18%,#2a6e8a 38%,#0a1622 52%,#4aa8cc 66%,#d8f6ff 84%,#f4fdff 100%)}
+#deck{border-color:rgba(255,224,172,.22)}
+body.playing #deck::before{background:linear-gradient(90deg,transparent,rgba(255,224,172,.92),rgba(255,158,210,.9),transparent);
+  box-shadow:0 0 12px rgba(255,190,120,.85)}
 </style>
 </head>
 <body>
